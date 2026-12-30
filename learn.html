@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Cybersecurity &amp; Systems Exam Mastery Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      --font-headline: 'IBM Plex Sans', 'Noto Sans Arabic', sans-serif;
+      --font-body: 'IBM Plex Sans', 'Noto Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans Arabic', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* 2. Shared semantic & layout tokens */
+      --positive: #198038;
+      --positive-bg: #defbe6;
+      --warning: #b28600;
+      --warning-bg: #fcf4d6;
+      --error-bg: #fff1f1;
+      --code-bg: #262626;
+      --code-fg: #f4f4f4;
+      --overlay-backdrop: rgb(22 22 22 / 0.48);
+
+      --focus: var(--primary);
+
+      /* Dashboard type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background: var(--background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    [dir="rtl"] .mono-label,
+    [dir="rtl"] .label,
+    [dir="rtl"] .tab-btn,
+    [dir="rtl"] .tag,
+    [dir="rtl"] th {
+      letter-spacing: 0;
+      text-transform: none;
+      font-family: var(--font-body);
+    }
+
+    code, pre, kbd {
+      font-family: 'IBM Plex Mono', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Top Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .masthead-title-block {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons & Segmented Toggles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: start;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+
+    .btn-outline {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      border: var(--rule);
+      background: var(--surface-container);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .seg-btn.is-active {
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tags & Status */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tag-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .tag-warning {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+
+    /* Section Headings */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.3;
+    }
+
+    /* Inputs with visible labels above */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .field-input, .field-select {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    /* Overview Grid */
+    .overview-split {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      height: 280px;
+    }
+
+    .course-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .course-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: 2px solid var(--outline-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .course-card.is-selected {
+      border-top: var(--indicator);
+    }
+
+    .course-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      width: 100%;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.875rem;
+    }
+
+    thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-top: var(--rule);
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    tbody tr.is-clickable {
+      cursor: pointer;
+    }
+    tbody tr.is-clickable:hover {
+      background: var(--primary-container);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+
+    /* Course Detail Workspace (Main Content View) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container);
+    }
+
+    .side-nav-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border: 0;
+      border-top: var(--rule);
+      border-inline-start: 3px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .side-nav-item:first-child { border-top: 0; }
+    .side-nav-item:hover { background: var(--surface-container-high); }
+    .side-nav-item.is-active {
+      background: var(--background);
+      border-inline-start: 3px solid var(--primary);
+      font-weight: 600;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-weight: 400;
+    }
+    .tab-btn:hover { color: var(--on-surface); background: var(--surface-container); }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Conceptual Course Modules */
+    .concept-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .module-block {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .callout-strip {
+      background: var(--surface-container);
+      border-inline-start: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .callout-strip.is-positive { border-inline-start-color: var(--positive); }
+    .callout-strip.is-error { border-inline-start-color: var(--error); }
+
+    /* Main Concept Checklist */
+    .concept-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .concept-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-top: var(--rule);
+      align-items: start;
+      background: var(--background);
+    }
+    .concept-row:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    .concept-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hands-On Lab Steps & Code Blocks */
+    .lab-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-step {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .lab-step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: 2px var(--space-sm);
+      font-weight: 600;
+    }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: var(--space-md);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 0;
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .copy-btn:hover { background: var(--primary-container); }
+
+    /* Interactive Course Sandbox */
+    .sandbox-panel {
+      background: var(--surface-container);
+      border-top: var(--indicator);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .perm-col {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz Cards */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      min-height: 44px;
+      text-align: start;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      outline: 2px solid var(--positive);
+      outline-offset: -2px;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      outline: 2px solid var(--error);
+      outline-offset: -2px;
+    }
+
+    /* Modal / Drawer for Host Deployment Guide */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-panel {
+      background: var(--background);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    .sources-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-split { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .perm-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .masthead { align-items: flex-start; }
+      .toolbar { width: 100%; }
+      .concept-row { grid-template-columns: auto minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="app-root">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-title-block">
+        <span class="label" id="ui-eyebrow">NAMAVAR 10-DAY ROADMAP // 5 CORE TRACKS</span>
+        <h1 class="headline" id="ui-title">Cybersecurity &amp; Systems <strong>Exam Mastery Hub</strong></h1>
+        <p class="subtitle" id="ui-subtitle">Conceptual courses, core concept checklists, hands-on command labs, and diagnostic quizzes across Networking, LPIC-1, MCSA, Python/CEH, and SANS SEC504.</p>
+      </div>
+      <div class="toolbar">
+        <div class="segmented-group" role="group" aria-label="View Mode">
+          <button type="button" class="seg-btn is-active" id="btn-mode-overview" onclick="setViewMode('overview')">
+            <i data-lucide="layout-grid" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="lbl-mode-overview">Overview</span>
+          </button>
+          <button type="button" class="seg-btn" id="btn-mode-course" onclick="setViewMode('course')">
+            <i data-lucide="book-open" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="lbl-mode-course">Main Content</span>
+          </button>
+        </div>
+
+        <div class="segmented-group" role="group" aria-label="Language">
+          <button type="button" class="seg-btn is-active" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="seg-btn" id="btn-lang-fa" onclick="setLanguage('fa')">فارسی</button>
+        </div>
+
+        <button type="button" class="btn btn-outline" onclick="toggleDeployModal(true)">
+          <i data-lucide="server" aria-hidden="true" style="width:16px;height:16px;"></i>
+          <span id="lbl-deploy-btn">Deploy &amp; Data</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live KPI Strip -->
+    <section class="kpi-grid" aria-label="Study Metrics">
+      <div class="layer kpi-tile is-indicated">
+        <span class="label" id="kpi-lbl-tracks">CORE COURSES</span>
+        <span class="key-value" id="kpi-val-tracks">5</span>
+        <span class="kpi-helper" id="kpi-help-tracks">10-day structured progression</span>
+      </div>
+      <div class="layer kpi-tile">
+        <span class="label" id="kpi-lbl-concepts">CONCEPTS MASTERED</span>
+        <span class="key-value" id="kpi-val-concepts">0 / 35</span>
+        <span class="kpi-helper" id="kpi-help-concepts">Check off concepts as you study</span>
+      </div>
+      <div class="layer kpi-tile">
+        <span class="label" id="kpi-lbl-quiz">QUIZ ACCURACY</span>
+        <span class="key-value" id="kpi-val-quiz">0%</span>
+        <span class="kpi-helper" id="kpi-help-quiz">0 of 24 exam items answered</span>
+      </div>
+      <div class="layer kpi-tile">
+        <span class="label" id="kpi-lbl-active">ACTIVE TRACK</span>
+        <span class="key-value" id="kpi-val-active">01</span>
+        <span class="kpi-helper" id="kpi-help-active">Networking Fundamentals</span>
+      </div>
+    </section>
+
+    <!-- OVERVIEW VIEW -->
+    <main id="view-overview">
+      <!-- Cross-Course Search & Filter -->
+      <section class="filter-bar" aria-label="Search curriculum">
+        <div class="field-group">
+          <label class="field-label" for="search-input" id="lbl-search">Search concepts, commands, tools, or MITRE IDs</label>
+          <input type="text" id="search-input" class="field-input" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="course-filter" id="lbl-filter-course">Filter by course track</label>
+          <select id="course-filter" class="field-select" onchange="handleCourseFilter(this.value)">
+            <option value="all">All 5 Courses</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="clearSearchFilters()" id="btn-clear-search">Clear filter</button>
+      </section>
+
+      <!-- Search Results Panel (shown when query or filter active) -->
+      <section id="search-results-section" class="hidden" style="margin-top: var(--space-lg);">
+        <div class="section-head">
+          <h2 class="section-title" id="search-results-heading">Matching <strong>Concepts &amp; Labs</strong></h2>
+          <span class="label" id="search-results-count">0 MATCHES</span>
+        </div>
+        <div id="search-results-container"></div>
+      </section>
+
+      <!-- Overview Split: 5 Courses + Mastery Chart -->
+      <section style="margin-top: var(--space-lg);">
+        <div class="section-head">
+          <h2 class="section-title" id="ov-courses-heading">Five Core <strong>Courses &amp; Exam Tracks</strong></h2>
+          <span class="label" id="ov-courses-meta">SELECT A TRACK TO OPEN FULL MATERIAL</span>
+        </div>
+        <div class="overview-split">
+          <div class="course-cards-grid" id="overview-course-cards"></div>
+          <div class="layer" style="display:flex;flex-direction:column;gap:var(--space-md);">
+            <div>
+              <h3 class="subhead" id="chart-title">Track Mastery &amp; Readiness</h3>
+              <span class="label" id="chart-unit">PERCENTAGE COMPLETE (CONCEPTS + QUIZZES)</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="mastery-chart"></canvas>
+            </div>
+            <div class="callout-strip">
+              <i data-lucide="info" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;color:var(--primary);"></i>
+              <div id="chart-note">Progress automatically persists in your workspace session. Switch to Main Content to read conceptual lessons, copy lab commands, and take the exam quizzes.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10-Day Study Roadmap Table -->
+      <section style="margin-top: var(--space-xl);">
+        <div class="section-head">
+          <h2 class="section-title" id="ov-roadmap-heading">10-Day Intensive <strong>Execution Matrix</strong></h2>
+          <span class="label" id="ov-roadmap-meta">CLICK ANY DAY TO OPEN ITS COURSE</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-day">Day</th>
+                <th id="th-track">Course Track</th>
+                <th id="th-focus">Primary Focus Topics</th>
+                <th id="th-tools">Key Tools &amp; Utilities</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- MAIN CONTENT VIEW (Full Course Material) -->
+    <main id="view-course" class="hidden">
+      <div class="workspace-grid">
+        <!-- Left Rail: 5 Courses Navigation -->
+        <aside aria-label="Course Tracks">
+          <div class="section-head">
+            <h2 class="subhead" id="rail-heading" style="margin:0;">Course Tracks</h2>
+            <span class="label">01–05</span>
+          </div>
+          <nav class="side-nav" id="course-rail"></nav>
+        </aside>
+
+        <!-- Right Workspace: Full Course Material -->
+        <section id="course-workspace">
+          <!-- Course Header -->
+          <div class="section-head">
+            <div>
+              <span class="label" id="active-course-code">COURSE 01 // DAY 1</span>
+              <h2 class="section-title" id="active-course-title">Networking Fundamentals</h2>
+            </div>
+            <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center;">
+              <span class="tag" id="active-course-exam-tag">Exam Track</span>
+              <button type="button" class="btn btn-ghost" onclick="setViewMode('overview')" id="btn-back-overview">Back to Overview</button>
+            </div>
+          </div>
+
+          <p id="active-course-summary" style="max-width:68ch;color:var(--on-surface-variant);margin-top:0;"></p>
+
+          <!-- Sub-navigation to view Full Material or isolate a pillar -->
+          <div class="sub-tabs" role="tablist" aria-label="Course Sections">
+            <button type="button" class="tab-btn is-active" id="tab-all" onclick="setSectionFilter('all')">All Material</button>
+            <button type="button" class="tab-btn" id="tab-concepts" onclick="setSectionFilter('concepts')">1. Conceptual Course</button>
+            <button type="button" class="tab-btn" id="tab-list" onclick="setSectionFilter('list')">2. Main Concept List</button>
+            <button type="button" class="tab-btn" id="tab-lab" onclick="setSectionFilter('lab')">3. Hands-On Guide</button>
+            <button type="button" class="tab-btn" id="tab-quiz" onclick="setSectionFilter('quiz')">4. Exam Quiz</button>
+          </div>
+
+          <!-- Pillar 1: Conceptual Course -->
+          <section id="sec-concepts" style="margin-bottom:var(--space-xl);">
+            <div class="section-head">
+              <h3 class="subhead" id="hdr-sec-concepts">1. Conceptual Course Breakdown</h3>
+              <span class="label" id="lbl-sec-concepts">CORE ARCHITECTURE &amp; MECHANICS</span>
+            </div>
+            <div class="concept-modules-grid" id="course-modules-container"></div>
+          </section>
+
+          <!-- Pillar 2: Main Concept List -->
+          <section id="sec-list" style="margin-bottom:var(--space-xl);">
+            <div class="section-head">
+              <h3 class="subhead" id="hdr-sec-list">2. Main Concept List &amp; Exam Checklist</h3>
+              <span class="label" id="lbl-sec-list">CHECK OFF MASTERED CONCEPTS</span>
+            </div>
+            <div class="concept-list" id="course-checklist-container"></div>
+          </section>
+
+          <!-- Pillar 3: Hands-On Guide -->
+          <section id="sec-lab" style="margin-bottom:var(--space-xl);">
+            <div class="section-head">
+              <h3 class="subhead" id="hdr-sec-lab">3. Hands-On Guide (Commands, Code &amp; Steps)</h3>
+              <span class="label" id="lbl-sec-lab">EXECUTABLE STEPS &amp; INTERACTIVE SANDBOX</span>
+            </div>
+            <div class="lab-steps" id="course-lab-container"></div>
+            <div id="course-sandbox-container"></div>
+          </section>
+
+          <!-- Pillar 4: Exam Quiz -->
+          <section id="sec-quiz">
+            <div class="section-head">
+              <h3 class="subhead" id="hdr-sec-quiz">4. Diagnostic Exam Quiz</h3>
+              <div style="display:flex;align-items:center;gap:var(--space-sm);">
+                <span class="label" id="course-quiz-score-label">SCORE: 0 / 0</span>
+                <button type="button" class="btn btn-outline" style="min-height:36px;padding:var(--space-xs) var(--space-sm);" onclick="resetCourseQuiz()" id="btn-reset-course-quiz">Retry Track Quiz</button>
+              </div>
+            </div>
+            <div class="quiz-stack" id="course-quiz-container"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <!-- Sources & Self-Hosting Note -->
+    <footer class="sources-footer">
+      <div id="footer-sources">
+        <strong>Sources:</strong> Namavar 10-Day Cybersecurity Roadmap; LPIC-1 Study Guide (Bresnahan &amp; Blum, Chapters 1–10); MCSA Active Directory &amp; End-of-Course Exam Notes; SANS SEC504 Incident Handling Exam; Sophos CTU, CSIS, IGP &amp; Article 19 Threat/Governance Briefs.
+      </div>
+      <div id="footer-host-note">
+        Single-file static app — deployable on any web host (Nginx, Apache, GitHub Pages, or local Python server).
+      </div>
+    </footer>
+  </div>
+
+  <!-- Deploy & Data Management Modal -->
+  <div class="modal-backdrop" id="deploy-modal" role="dialog" aria-modal="true" aria-labelledby="deploy-modal-title">
+    <div class="modal-panel">
+      <div class="section-head" style="margin-bottom:0;">
+        <h2 class="section-title" id="deploy-modal-title">Host Deployment &amp; <strong>Study Data</strong></h2>
+        <button type="button" class="btn btn-ghost" onclick="toggleDeployModal(false)" id="btn-close-modal">Close</button>
+      </div>
+
+      <p id="deploy-intro" style="margin:0;color:var(--on-surface-variant);">
+        This hub is a self-contained single HTML file with zero backend dependencies. Upload the file as <code>index.html</code> to any static host or serve it locally:
+      </p>
+
+      <div class="lab-step">
+        <div class="lab-step-header">
+          <span class="step-badge">LOCAL / PYTHON</span>
+          <button type="button" class="copy-btn" id="copy-deploy-0" onclick="copyDeploySnippet(0, this)">Copy</button>
+        </div>
+        <div class="code-wrap"><pre><code>python3 -m http.server 8080</code></pre></div>
+      </div>
+
+      <div class="lab-step">
+        <div class="lab-step-header">
+          <span class="step-badge">NGINX / DOCKER</span>
+          <button type="button" class="copy-btn" id="copy-deploy-1" onclick="copyDeploySnippet(1, this)">Copy</button>
+        </div>
+        <div class="code-wrap"><pre><code>docker run -d -p 8080:80 -v $(pwd)/index.html:/usr/share/nginx/html/index.html:ro nginx:alpine</code></pre></div>
+      </div>
+
+      <div class="section-head" style="margin-top:var(--space-sm);margin-bottom:0;">
+        <h3 class="subhead" id="data-mgmt-title" style="margin:0;">Study Progress Persistence</h3>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+        <button type="button" class="btn btn-primary" onclick="exportProgressReport()" id="btn-export-progress">Export Study Progress (.txt)</button>
+        <button type="button" class="btn btn-danger-outline" onclick="handleResetAllProgress(this)" id="btn-reset-all">Reset All Progress</button>
+      </div>
+      <div id="deploy-status-msg" class="label" style="min-height:18px;"></div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const UI_STRINGS = {
+      en: {
+        eyebrow: `NAMAVAR 10-DAY ROADMAP // 5 CORE TRACKS`,
+        titleHtml: `Cybersecurity &amp; Systems <strong>Exam Mastery Hub</strong>`,
+        subtitle: `Conceptual courses, core concept checklists, hands-on command labs, and diagnostic quizzes across Networking, LPIC-1, MCSA, Python/CEH, and SANS SEC504.`,
+        modeOverview: `Overview`,
+        modeCourse: `Main Content`,
+        deployBtn: `Deploy & Data`,
+        kpiTracks: `CORE COURSES`,
+        kpiTracksHelp: `10-day structured progression`,
+        kpiConcepts: `CONCEPTS MASTERED`,
+        kpiConceptsHelp: `Check off concepts as you study`,
+        kpiQuiz: `QUIZ ACCURACY`,
+        kpiActive: `ACTIVE TRACK`,
+        lblSearch: `Search concepts, commands, tools, or MITRE IDs`,
+        lblFilterCourse: `Filter by course track`,
+        allCoursesOption: `All 5 Courses`,
+        clearFilter: `Clear filter`,
+        ovCoursesHeading: `Five Core <strong>Courses &amp; Exam Tracks</strong>`,
+        ovCoursesMeta: `SELECT A TRACK TO OPEN FULL MATERIAL`,
+        chartTitle: `Track Mastery & Readiness`,
+        chartUnit: `PERCENTAGE COMPLETE (CONCEPTS + QUIZZES)`,
+        chartNote: `Progress automatically persists in your workspace session. Switch to Main Content to read conceptual lessons, copy lab commands, and take the exam quizzes.`,
+        ovRoadmapHeading: `10-Day Intensive <strong>Execution Matrix</strong>`,
+        ovRoadmapMeta: `CLICK ANY DAY TO OPEN ITS COURSE`,
+        thDay: `Day`,
+        thTrack: `Course Track`,
+        thFocus: `Primary Focus Topics`,
+        thTools: `Key Tools & Utilities`,
+        railHeading: `Course Tracks`,
+        backOverview: `Back to Overview`,
+        tabAll: `All Material`,
+        tabConcepts: `1. Conceptual Course`,
+        tabList: `2. Main Concept List`,
+        tabLab: `3. Hands-On Guide`,
+        tabQuiz: `4. Exam Quiz`,
+        hdrSecConcepts: `1. Conceptual Course Breakdown`,
+        lblSecConcepts: `CORE ARCHITECTURE & MECHANICS`,
+        hdrSecList: `2. Main Concept List & Exam Checklist`,
+        lblSecList: `CHECK OFF MASTERED CONCEPTS`,
+        hdrSecLab: `3. Hands-On Guide (Commands, Code & Steps)`,
+        lblSecLab: `EXECUTABLE STEPS & INTERACTIVE SANDBOX`,
+        hdrSecQuiz: `4. Diagnostic Exam Quiz`,
+        btnRetryQuiz: `Retry Track Quiz`,
+        openCourse: `Open Full Course`,
+        conceptsLabel: `Concepts`,
+        labLabel: `Hands-On`,
+        quizLabel: `Quiz`,
+        copy: `Copy`,
+        copied: `Copied`,
+        correctTag: `Correct`,
+        wrongTag: `Review Needed`,
+        masteredTag: `Mastered`,
+        pendingTag: `In Progress`,
+        emptySearchTitle: `No matching curriculum items found`,
+        emptySearchBody: `Try another command, MITRE ID (like T1078), or select All 5 Courses.`,
+        deployTitle: `Host Deployment &amp; <strong>Study Data</strong>`,
+        deployIntro: `This hub is a self-contained single HTML file with zero backend dependencies. Upload the file as <code>index.html</code> to any static host or serve it locally:`,
+        dataMgmtTitle: `Study Progress Persistence`,
+        exportBtn: `Export Study Progress (.txt)`,
+        resetBtn: `Reset All Progress`,
+        resetConfirmBtn: `Click again to confirm reset`,
+        closeBtn: `Close`,
+        footerSources: `<strong>Sources:</strong> Namavar 10-Day Cybersecurity Roadmap; LPIC-1 Study Guide (Bresnahan &amp; Blum, Chapters 1–10); MCSA Active Directory &amp; End-of-Course Exam Notes; SANS SEC504 Incident Handling Exam; Sophos CTU, CSIS, IGP &amp; Article 19 Threat/Governance Briefs.`,
+        footerHost: `Single-file static app — deployable on any web host (Nginx, Apache, GitHub Pages, or local Python server).`
+      },
+      fa: {
+        eyebrow: `نقشه راه ۱۰ روزه نام‌آور // ۵ دوره اصلی و آزمون`,
+        titleHtml: `مرجع جامع <strong>امنیت سایبری و مدیریت سیستم</strong>`,
+        subtitle: `دوره‌های مفهومی، فهرست مفاهیم کلیدی، راهنمای عملی (دستورات و کد) و آزمون‌های تشخیصی در ۵ محور: شبکه، لینوکس LPIC-1، ویندوز MCSA، پایتون/CEH و SANS SEC504.`,
+        modeOverview: `نمای کلی`,
+        modeCourse: `محتوای اصلی`,
+        deployBtn: `استقرار و داده‌ها`,
+        kpiTracks: `دوره‌های اصلی`,
+        kpiTracksHelp: `برنامه ساختاریافته ۱۰ روزه`,
+        kpiConcepts: `مفاهیم تسلط‌یافته`,
+        kpiConceptsHelp: `مفاهیم مطالعه‌شده را تیک بزنید`,
+        kpiQuiz: `دقت آزمون‌ها`,
+        kpiActive: `دوره فعال`,
+        lblSearch: `جستجو در مفاهیم، دستورات، ابزارها یا شناسه‌های MITRE`,
+        lblFilterCourse: `فیلتر بر اساس دوره`,
+        allCoursesOption: `همه ۵ دوره`,
+        clearFilter: `پاک کردن فیلتر`,
+        ovCoursesHeading: `پنج <strong>دوره و مسیر آزمون اصلی</strong>`,
+        ovCoursesMeta: `برای مشاهده محتوای کامل هر دوره انتخاب کنید`,
+        chartTitle: `پیشرفت و آمادگی آزمون بر اساس دوره`,
+        chartUnit: `درصد تکمیل (مفاهیم + آزمون‌ها)`,
+        chartNote: `پیشرفت شما به صورت خودکار ذخیره می‌شود. برای مطالعه دروس مفهومی، کپی دستورات آزمایشگاه و پاسخ به آزمون‌ها وارد بخش محتوای اصلی شوید.`,
+        ovRoadmapHeading: `جدول اجرایی <strong>مطالعه ۱۰ روزه</strong>`,
+        ovRoadmapMeta: `برای باز کردن دوره روی هر روز کلیک کنید`,
+        thDay: `روز`,
+        thTrack: `دوره آموزشی`,
+        thFocus: `مباحث تمرکز اصلی`,
+        thTools: `ابزارها و دستورات کلیدی`,
+        railHeading: `فهرست دوره‌ها`,
+        backOverview: `بازگشت به نمای کلی`,
+        tabAll: `تمام محتوا`,
+        tabConcepts: `۱. آموزش مفهومی`,
+        tabList: `۲. فهرست مفاهیم اصلی`,
+        tabLab: `۳. راهنمای عملی`,
+        tabQuiz: `۴. آزمون پایان بخش`,
+        hdrSecConcepts: `۱. ساختار مفهومی دوره`,
+        lblSecConcepts: `معماری و مفاهیم پایه`,
+        hdrSecList: `۲. فهرست مفاهیم اصلی و چک‌لیست مرور`,
+        lblSecList: `موارد مطالعه‌شده را علامت بزنید`,
+        hdrSecLab: `۳. راهنمای عملی (دستورات، کدها و مراحل)`,
+        lblSecLab: `گام‌های اجرایی و محیط تعاملی`,
+        hdrSecQuiz: `۴. آزمون سنجش دانش`,
+        btnRetryQuiz: `آزمون مجدد این دوره`,
+        openCourse: `ورود به محتوای کامل`,
+        conceptsLabel: `مفاهیم`,
+        labLabel: `عملی`,
+        quizLabel: `آزمون`,
+        copy: `کپی`,
+        copied: `کپی شد`,
+        correctTag: `پاسخ صحیح`,
+        wrongTag: `نیاز به مرور`,
+        masteredTag: `تسلط کامل`,
+        pendingTag: `در حال مطالعه`,
+        emptySearchTitle: `موردی با این عبارت یافت نشد`,
+        emptySearchBody: `عبارت دیگری مانند یک دستور یا شناسه (مثلا T1078) را امتحان کنید یا فیلتر دوره را روی همه بگذارید.`,
+        deployTitle: `راهنمای استقرار روی هاست و <strong>مدیریت داده‌ها</strong>`,
+        deployIntro: `این فایل کاملاً مستقل (Single-File HTML) و بدون نیاز به بک‌اند است. کافی است آن را با نام <code>index.html</code> روی هاست قرار دهید یا به صورت محلی اجرا کنید:`,
+        dataMgmtTitle: `ذخیره‌سازی پیشرفت مطالعه`,
+        exportBtn: `خروجی گزارش پیشرفت (.txt)`,
+        resetBtn: `بازنشانی کل پیشرفت`,
+        resetConfirmBtn: `برای تایید بازنشانی دوباره کلیک کنید`,
+        closeBtn: `بستن`,
+        footerSources: `<strong>منابع:</strong> نقشه راه ۱۰ روزه نام‌آور؛ مرجع LPIC-1 (فصل‌های ۱ تا ۱۰)؛ آزمون‌های Active Directory و پایان دوره MCSA؛ آزمون SANS SEC504؛ گزارش‌های تهدید Sophos CTU، CSIS، IGP و Article 19.`,
+        footerHost: `تک‌فایل استاتیک — قابل استقرار روی هر هاست (Nginx، Apache، GitHub Pages یا پایتون).`
+      }
+    };
+
+    const ROADMAP_DAYS = [
+      { day: `Day 1`, dayFa: `روز ۱`, courseId: `net`, focusEn: `OSI 7-Layer vs TCP/IP 4-Layer, IPv4/IPv6, Subnetting, Transport Protocols & Well-Known Ports`, focusFa: `مدل ۷ لایه OSI در برابر ۴ لایه TCP/IP، IPv4/IPv6، سابنتینگ، پروتکل‌های انتقال و پورت‌های شناخته‌شده`, tools: `ip, route, dig, ss, /etc/services` },
+      { day: `Day 2`, dayFa: `روز ۲`, courseId: `lpic`, focusEn: `Firmware (BIOS/UEFI), GRUB2, systemd/SysVinit, LVM Storage Architecture, FHS & Filesystem Diagnostics`, focusFa: `فیرم‌ور BIOS/UEFI، بوت‌لودر GRUB2، systemd و SysVinit، معماری LVM، ساختار FHS و بررسی فایل‌سیستم`, tools: `fdisk, gdisk, parted, pvcreate, vgcreate, lvcreate, df, fsck` },
+      { day: `Day 3`, dayFa: `روز ۳`, courseId: `lpic`, focusEn: `Octal/Symbolic Permissions, SUID/SGID/Sticky Bit, umask, Process Control, Cron, SSH & GPG`, focusFa: `مجوزهای عددی/نمادین، بیت‌های SUID/SGID/Sticky، umask، مدیریت پردازش‌ها، Cron، SSH و GPG`, tools: `chmod, chown, umask, ps, top, kill, cron, ssh-keygen, gpg` },
+      { day: `Day 4`, dayFa: `روز ۴`, courseId: `mcsa`, focusEn: `AD DS Infrastructure, Domain Controllers, RODCs, Kerberos TGTs, FSMO Roles & Metadata Cleanup`, focusFa: `زیرساخت Active Directory، کنترلرهای دامنه، RODC، احراز هویت Kerberos، نقش‌های FSMO و پاک‌سازی متادیتا`, tools: `ntdsutil, netdom, Kerberos, AD Administrative Center` },
+      { day: `Day 5`, dayFa: `روز ۵`, courseId: `mcsa`, focusEn: `GPO Processing Order (LSDOU), WMI/Security Filtering, AppLocker, FGPP, DNS Aging, DHCP DORA & Firewall`, focusFa: `ترتیب اعمال GPO (LSDOU)، فیلتر WMI/Security، AppLocker، سیاست رمز عبور FGPP، DNS/DHCP و فایروال`, tools: `gpresult, DNS Manager, DHCP Console, Defender Firewall` },
+      { day: `Day 6`, dayFa: `روز ۶`, courseId: `pyceh`, focusEn: `Python File I/O, String Manipulation, Log Analysis with Regex (re), and Network Socket Scripting`, focusFa: `کار با فایل‌ها در پایتون، پردازش رشته، تحلیل لاگ با عبارات باقاعده (re) و برنامه‌نویسی سوکت شبکه`, tools: `Python 3, re module, socket module` },
+      { day: `Day 7`, dayFa: `روز ۷`, courseId: `pyceh`, focusEn: `Active vs Passive OSINT, Port Scanning Mechanics, Service/Socket Auditing & Living off the Land`, focusFa: `جمع‌آوری اطلاعات OSINT فعال و غیرفعال، اسکن پورت، ممیزی سرویس‌ها و سوکت‌ها، تحلیل ابزارهای بومی سیستم`, tools: `nmap, netstat, ss, lsof, fuser` },
+      { day: `Day 8`, dayFa: `روز ۸`, courseId: `pyceh`, focusEn: `Stored vs Reflected XSS, CSRF, SSRF, Command Injection & Blind Time-Delay Detection`, focusFa: `حملات XSS ذخیره‌شده و بازتابی، CSRF، SSRF، تزریق دستور و تشخیص تاخیر زمانی (Blind Delay)`, tools: `Web Proxies, Browser DevTools, curl` },
+      { day: `Day 9`, dayFa: `روز ۹`, courseId: `sec504`, focusEn: `NIST/SANS IR Steps, Cyber Kill Chain, MITRE ATT&CK Initial Access (T1078), LLMNR Poisoning & krbtgt`, focusFa: `مراحل پاسخ به رخداد، زنجیره کشتار سایبری، MITRE ATT&CK، مسموم‌سازی LLMNR و بازنشانی krbtgt`, tools: `Security Logs, krbtgt Maintenance, MFA Hardening` },
+      { day: `Day 10`, dayFa: `روز ۱۰`, courseId: `sec504`, focusEn: `WMI Permanent Event Subscriptions, Volatility 3 Memory Forensics, Meterpreter Pivoting & Port Proxying`, focusFa: `ماندگاری WMI، تحلیل حافظه با Volatility 3، پیوتینگ Meterpreter و پروکسی پورت netsh`, tools: `Volatility 3, mofcomp.exe, netsh.exe` }
+    ];
+
+    const COURSES = [
+      {
+        id: `net`,
+        code: `COURSE 01 // DAY 1`,
+        codeFa: `دوره ۰۱ // روز ۱`,
+        examTag: `Networking & LPIC-1 Ch. 8`,
+        examTagFa: `مبانی شبکه و فصل ۸ LPIC-1`,
+        titleEn: `Networking Fundamentals & Diagnostics`,
+        titleFa: `مبانی شبکه و عیب‌یابی TCP/IP`,
+        summaryEn: `Master the 7-layer OSI and 4-layer TCP/IP architecture, Linux network configuration files, NIC bonding modes, DNS resolution, and socket diagnostic tools.`,
+        summaryFa: `تسلط بر مدل ۷ لایه OSI و ۴ لایه TCP/IP، فایل‌های پیکربندی شبکه در لینوکس، حالت‌های تجمیع کارت شبکه (Bonding)، تفکیک DNS و ابزارهای عیب‌یابی سوکت.`,
+        modules: [
+          {
+            titleEn: `OSI & TCP/IP Layering`,
+            titleFa: `لایه‌بندی OSI و TCP/IP`,
+            bodyEn: `TCP/IP condenses network communications into four functional layers: Physical/Link, Network (IPv4/IPv6 addressing and routing via default gateway), Transport (TCP reliable streams, UDP datagrams, well-known ports), and Application (DNS, DHCP, HTTP, SSH).`,
+            bodyFa: `مدل TCP/IP ارتباطات شبکه را در ۴ لایه دسته‌بندی می‌کند: فیزیکی/لینک، شبکه (آدرس‌دهی IPv4/IPv6 و مسیریابی با Default Gateway)، انتقال (TCP و UDP و پورت‌ها) و کاربرد (DNS، DHCP، HTTP و SSH).`,
+            calloutEn: `Exam Key: A netmask defines only the local subnet boundary; the default router (gateway) directs packets to remote networks.`,
+            calloutFa: `نکته آزمونی: Netmask فقط محدوده شبکه محلی را مشخص می‌کند؛ ارسال بسته‌ها به شبکه‌های دوردست بر عهده Default Router (Gateway) است.`
+          },
+          {
+            titleEn: `Linux Configuration Files & Resolution Order`,
+            titleFa: `فایل‌های پیکربندی شبکه و ترتیب تفکیک نام`,
+            bodyEn: `On Red Hat systems, interface and gateway globals sit in network scripts (NETWORKING=yes, HOSTNAME, GATEWAY, IPV6_DEFAULTGW). Across distributions, /etc/hostname holds the host identity, /etc/resolv.conf sets DNS servers (domain, search, nameserver), /etc/hosts maps static IPs, and /etc/nsswitch.conf decides whether /etc/hosts or DNS is queried first.`,
+            bodyFa: `در سیستم‌های Red Hat تنظیمات Gateway و Hostname در اسکریپت‌های شبکه تعریف می‌شود. فایل /etc/hostname نام میزبان، فایل /etc/resolv.conf سرورهای DNS (عبارات domain، search و nameserver)، فایل /etc/hosts نگاشت دستی و /etc/nsswitch.conf اولویت بررسی فایل hosts یا DNS را تعیین می‌کنند.`,
+            calloutEn: `Remember: Multiple nameserver lines in /etc/resolv.conf provide fallback DNS servers.`,
+            calloutFa: `یادآوری: می‌توان چندین خط nameserver در /etc/resolv.conf برای سرورهای DNS پشتیبان تعریف کرد.`
+          },
+          {
+            titleEn: `NetworkManager & NIC Bonding`,
+            titleFa: `ابزارهای NetworkManager و تجمیع کارت شبکه`,
+            bodyEn: `Modern Linux uses NetworkManager via GUI, nmtui (text menu), and nmcli (CLI), alongside ip and legacy ifconfig/route/iwconfig (wireless SSID). Bonding combines multiple NICs: Mode 0 (balance-rr aggregation) creates a single larger pipe, Mode 1 keeps one interface in active/backup passive mode, and Modes 5/6 balance outbound/inbound loads.`,
+            bodyFa: `ابزارهای nmtui و nmcli و دستور ip برای تنظیم کارت شبکه به کار می‌روند (و iwconfig برای تنظیمات بی‌سیم). در Bonding: حالت Mode 0 (Aggregation) پهنای باند دو کارت را در یک لوله واحد تجمیع می‌کند، Mode 1 حالت Active/Backup است و حالت‌های ۵ و ۶ برای توزیع بار هستند.`,
+            calloutEn: `LPIC-1 Rule: Mode 0 creates a single larger network pipe; Mode 1 provides failover without doubling bandwidth.`,
+            calloutFa: `نکته LPIC-1: حالت Mode 0 یک مسیر شبکه‌ای بزرگ‌تر می‌سازد، اما Mode 1 فقط افزونگی (Failover) ایجاد می‌کند.`
+          },
+          {
+            titleEn: `Troubleshooting & Socket Inspection`,
+            titleFa: `عیب‌یابی مسیر و بررسی سوکت‌ها`,
+            bodyEn: `Verify reachability with ping (ICMP), trace hops with traceroute, and resolve DNS records with dig. To audit open ports and active sockets, ss has replaced the legacy netstat command (e.g., ss -tl or netstat -tl for listening TCP sockets). netcat (nc) tests raw TCP/UDP ports.`,
+            bodyFa: `دستور ping بسته‌های ICMP می‌فرستد، traceroute مسیر گام‌به‌گام را نمایش می‌دهد و dig رکوردهای DNS را واکشی می‌کند. دستور ss جایگزین مدرن netstat برای مشاهده پورت‌های باز و سوکت‌های در حال گوش‌دادن است و netcat (nc) برای تست پورت و انتقال داده به کار می‌رود.`,
+            calloutEn: `Note: netstat and ping do not modify network configuration; use nmcli or ip to apply changes.`,
+            calloutFa: `توجه: دستورات netstat و ping تغییری در تنظیمات شبکه اعمال نمی‌کنند؛ برای تغییر تنظیمات از nmcli یا ip استفاده کنید.`
+          }
+        ],
+        concepts: [
+          { id: `net-c1`, term: `Default Gateway vs Netmask`, defEn: `Netmask defines the local subnet; the default gateway routes packets destined for remote networks.`, defFa: `Netmask محدوده شبکه محلی را تعیین می‌کند و Default Gateway بسته‌ها را به شبکه‌های خارجی هدایت می‌کند.` },
+          { id: `net-c2`, term: `/etc/resolv.conf & /etc/nsswitch.conf`, defEn: `resolv.conf lists DNS nameservers and search domains; nsswitch.conf sets lookup order between /etc/hosts and DNS.`, defFa: `فایل resolv.conf آدرس سرورهای DNS را نگه می‌دارد و nsswitch.conf ترتیب جستجو بین hosts و DNS را مشخص می‌کند.` },
+          { id: `net-c3`, term: `nmcli, nmtui & ip`, defEn: `Primary CLI/TUI tools for configuring wired and wireless network interfaces from the Linux terminal.`, defFa: `ابزارهای خط فرمان برای پیکربندی IP، مسیرها و رابط‌های شبکه در لینوکس.` },
+          { id: `net-c4`, term: `NIC Bonding Mode 0 vs Mode 1`, defEn: `Mode 0 aggregates interfaces into a single larger pipe; Mode 1 keeps a passive backup for failover.`, defFa: `حالت Mode 0 رابط‌ها را برای افزایش پهنای باند تجمیع می‌کند؛ Mode 1 یک کارت را در حالت آماده باش (Backup) نگه می‌دارد.` },
+          { id: `net-c5`, term: `ss vs netstat & netcat`, defEn: `ss replaces netstat for inspecting TCP/UDP sockets; netcat (nc) probes or establishes raw connections.`, defFa: `دستور ss جایگزین مدرن netstat برای بررسی سوکت‌هاست و netcat برای آزمایش پورت‌ها استفاده می‌شود.` },
+          { id: `net-c6`, term: `dig & /etc/services`, defEn: `dig queries DNS records directly; /etc/services maps well-known TCP/UDP port numbers to service names.`, defFa: `دستور dig پرس‌وجوی DNS انجام می‌دهد و فایل /etc/services نگاشت پورت‌های استاندارد به سرویس‌ها را ذخیره می‌کند.` }
+        ],
+        labs: [
+          {
+            step: `01`,
+            titleEn: `Inspect IP Addresses, Routes & Host Resolution`,
+            titleFa: `بررسی آدرس IP، جدول مسیریابی و تنظیمات DNS`,
+            descEn: `Check active interfaces, default gateway, and DNS configuration files.`,
+            descFa: `نمایش رابط‌های شبکه، مسیر پیش‌فرض و فایل‌های تفکیک نام.`,
+            code: `ip addr show\nip route show\ncat /etc/resolv.conf\ngrep ^hosts /etc/nsswitch.conf`
+          },
+          {
+            step: `02`,
+            titleEn: `Query DNS & Test Remote Reachability`,
+            titleFa: `پرس‌وجوی DNS و بررسی مسیر بسته`,
+            descEn: `Use dig for DNS lookup, ping for ICMP test, and traceroute for hop path.`,
+            descFa: `استفاده از dig برای دریافت رکورد DNS و آزمایش دسترسی شبکه.`,
+            code: `dig example.com +short\nping -c 4 192.168.1.254\ntraceroute 8.8.8.8`
+          },
+          {
+            step: `03`,
+            titleEn: `Audit Listening TCP/UDP Sockets`,
+            titleFa: `ممیزی پورت‌ها و سوکت‌های در حال گوش‌دادن`,
+            descEn: `Compare modern ss output with legacy netstat and verify port connectivity using netcat.`,
+            descFa: `مشاهده پورت‌های باز با ss و آزمایش پورت با netcat.`,
+            code: `ss -tulnp\nnetstat -tl\nnc -zv 127.0.0.1 22`
+          }
+        ],
+        sandboxType: `ports`,
+        quiz: [
+          {
+            id: `net-q1`,
+            qEn: `Which two commands allow you to set and change network settings from the Linux command line?`,
+            qFa: `کدام دو دستور امکان تنظیم و تغییر پیکربندی شبکه را از طریق خط فرمان لینوکس فراهم می‌کنند؟`,
+            optsEn: [`nmcli and ip`, `netstat and ping`, `iwconfig and netstat`, `dig and traceroute`],
+            optsFa: [`دستورات nmcli و ip`, `دستورات netstat و ping`, `دستورات iwconfig و netstat`, `دستورات dig و traceroute`],
+            answer: 0,
+            expEn: `Both nmcli and ip configure network interfaces and addresses from the CLI. iwconfig only adjusts wireless settings, while netstat and ping are diagnostic tools.`,
+            expFa: `هر دو دستور nmcli و ip برای اعمال تنظیمات شبکه به کار می‌روند. دستور iwconfig فقط برای شبکه بی‌سیم است و netstat/ping ابزارهای عیب‌یابی هستند.`
+          },
+          {
+            id: `net-q2`,
+            qEn: `To enable a Linux host to communicate with a remote host outside its local subnet, which setting must be configured?`,
+            qFa: `برای اینکه یک سیستم لینوکسی بتواند با میزبانی در خارج از شبکه محلی ارتباط برقرار کند، کدام مقدار باید تنظیم شود؟`,
+            optsEn: [`Netmask`, `Default router (Gateway)`, `Hostname`, `Loopback interface`],
+            optsFa: [`مقدار Netmask`, `آدرس روتر پیش‌فرض (Default Gateway)`, `نام میزبان (Hostname)`, `رابط Loopback`],
+            answer: 1,
+            expEn: `The default router (gateway) forwards packets destined for remote networks outside the local subnet defined by the netmask.`,
+            expFa: `روتر پیش‌فرض (Gateway) مسئول ارسال بسته‌هایی است که مقصد آن‌ها خارج از زیرشبکه محلی است.`
+          },
+          {
+            id: `net-q3`,
+            qEn: `Which NIC bonding method combines separate network interfaces into a single, larger network pipe?`,
+            qFa: `کدام حالت تجمیع کارت شبکه (Bonding) رابط‌ها را ترکیب کرده و یک مسیر واحد با پهنای باند بزرگ‌تر ایجاد می‌کند؟`,
+            optsEn: [`Mode 1 (Active/Backup)`, `Mode 0 (Aggregation / Balance-rr)`, `Mode 5 (Balance-tlb)`, `Mode 6 (Balance-alb)`],
+            optsFa: [`حالت Mode 1 (فعال/پشتیبان)`, `حالت Mode 0 (تجمیع / Aggregation)`, `حالت Mode 5`, `حالت Mode 6`],
+            answer: 1,
+            expEn: `Mode 0 (aggregation) combines interfaces into a single larger pipe. Mode 1 keeps one interface passive for failover.`,
+            expFa: `حالت Mode 0 رابط‌ها را به یک مسیر واحد بزرگ‌تر ترکیب می‌کند، در حالی که Mode 1 یک کارت را در حالت پشتیبان غیرفعال نگه می‌دارد.`
+          },
+          {
+            id: `net-q4`,
+            qEn: `Which utility is the primary modern replacement for netstat when auditing open sockets?`,
+            qFa: `کدام ابزار جایگزین اصلی و مدرن دستور netstat برای بررسی سوکت‌های شبکه است؟`,
+            optsEn: [`dig`, `ss`, `iwconfig`, `route`],
+            optsFa: [`دستور dig`, `دستور ss`, `دستور iwconfig`, `دستور route`],
+            answer: 1,
+            expEn: `The ss (socket statistics) command is the modern replacement for netstat on Linux systems.`,
+            expFa: `دستور ss جایگزین رسمی و مدرن دستور netstat در توزیع‌های جدید لینوکس است.`
+          }
+        ]
+      },
+      {
+        id: `lpic`,
+        code: `COURSE 02 // DAYS 2–3`,
+        codeFa: `دوره ۰۲ // روزهای ۲ و ۳`,
+        examTag: `LPIC-1 (101-500 & 102-500)`,
+        examTagFa: `آزمون‌های LPIC-1 (۱۰۱ و ۱۰۲)`,
+        titleEn: `LPIC-1 Linux System Administration`,
+        titleFa: `مدیریت سیستم لینوکس LPIC-1`,
+        summaryEn: `Complete 101-500 and 102-500 preparation: CLI text filters, RPM/Debian packages, BIOS/UEFI & GRUB2, systemd vs SysVinit, permissions, archiving, processes, cron, SSH, and GPG.`,
+        summaryFa: `آمادگی کامل آزمون‌های ۱۰۱ و ۱۰۲: فیلترهای متنی، مدیریت بسته‌های RPM و Debian، فرآیند بوت و GRUB2، سرویس systemd، مجوزها و بیت‌های ویژه، بکاپ tar، زمان‌بندی cron، کلیدهای SSH و رمزنگاری GPG.`,
+        modules: [
+          {
+            titleEn: `CLI Filters, Regex & vim Modes`,
+            titleFa: `فیلترهای متنی، عبارات باقاعده و ویرایشگر vim`,
+            bodyEn: `Shells map /bin/sh to bash; inspect variables with set, env, and printenv. vim operates in Command (normal), Insert (edit), and Ex (colon) modes. Summarize text with wc (lines, words, bytes), strip adjacent duplicates with uniq, filter patterns with grep BRE (^, $, .*), stream-edit with sed, redirect with > (overwrite) or >> (append), and split output with tee.`,
+            bodyFa: `فایل /bin/sh معمولاً پیوند نمادین به bash است. ویرایشگر vim دارای سه حالت Command، Insert و Ex است. دستور wc تعداد خطوط، کلمات و بایت‌ها را می‌شمارد، uniq خطوط تکراری متوالی را حذف می‌کند و grep با لنگرهای ^ و $ الگوها را فیلتر می‌نماید.`,
+            calloutEn: `Watch Out: uniq only removes repeated lines that are immediately adjacent; sort first if lines are scattered.`,
+            calloutFa: `نکته مهم: دستور uniq فقط خطوط تکراری متوالی را حذف می‌کند؛ در غیر این صورت ابتدا از sort استفاده کنید.`
+          },
+          {
+            titleEn: `Booting, Storage, LVM & Virtualization`,
+            titleFa: `فرآیند بوت، پارتیشن‌بندی، LVM و مجازی‌سازی`,
+            bodyEn: `BIOS or UEFI firmware invokes GRUB2 (/etc/grub.d/ rebuilt via grub-mkconfig/update-grub; never edit grub.cfg directly). systemd groups boot units via default.target, while SysVinit uses /etc/inittab runlevels (0=halt, 1=single-user, 3=multi-user CLI, 5=GUI, 6=reboot). Disks map to /dev/sdx; partition MBR with fdisk and GPT with gdisk or parted. Application containers share the host OS kernel; cloud-init customizes cloned cloud instances. Cloned VMs need unique NIC MAC addresses, hostnames, and D-Bus machine IDs.`,
+            bodyFa: `پس از BIOS/UEFI، بوت‌لودر GRUB2 کرنل را بارگذاری می‌کند (تغییرات در /etc/grub.d/ و بازسازی با update-grub). systemd از Targetها و SysVinit از Runlevelها (۳=متنی چندکاربره، ۵=گرافیکی) استفاده می‌کند. ابزار fdisk برای MBR و gdisk/parted برای GPT است. کانتینرها هسته سیستم‌عامل میزبان را به اشتراک می‌گذارند.`,
+            calloutEn: `Cloning Rule: Always regenerate NIC MAC address, hostname, and Machine ID across cloned VMs on the same LAN.`,
+            calloutFa: `نکته ماشین‌های مجازی: پس از کلون کردن VMها حتماً آدرس MAC کارت شبکه، Hostname و Machine ID را تغییر دهید.`
+          },
+          {
+            titleEn: `Permissions, Special Bits, Hard Links & tar`,
+            titleFa: `سطوح دسترسی، بیت‌های ویژه، پیوند سخت و آرشیو tar`,
+            bodyEn: `Permissions use r=4, w=2, x=1 across Owner, Group, Other. umask 0022 subtracts from base 666 (files -> 644) and 777 (dirs -> 755). Special modes: SUID (4000, runs as owner), SGID (2000, inherits group on dirs), Sticky Bit (1000, e.g. /tmp 1777 restricts deletion to owner/root). Hard links (ln) share the same inode. tar -g file.snar creates snapshot metadata for incremental backups.`,
+            bodyFa: `دسترسی‌ها به صورت r=4 و w=2 و x=1 برای مالک، گروه و سایرین تعریف می‌شوند. مقدار umask 0022 دسترسی پیش‌فرض فایل‌ها را ۶۴۴ و پوشه‌ها را ۷۵۵ می‌سازد. بیت SUID (۴۰۰۰) اجرا با مجوز مالک، SGID (۲۰۰۰) ارث‌بری گروه در پوشه و Sticky Bit (۱۰۰۰ مثل /tmp با ۱۷۷۷) مانع حذف فایل دیگران می‌شود.`,
+            calloutEn: `Audit Tip: Use find / -perm to hunt unauthorized SUID/SGID binaries during security checks.`,
+            calloutFa: `نکته امنیتی: با دستور find و سوئیچ -perm فایل‌های مشکوک دارای SUID/SGID را در سیستم ردیابی کنید.`
+          },
+          {
+            titleEn: `Processes, Cron, OpenSSH & GPG`,
+            titleFa: `مدیریت پردازش، Cron، OpenSSH و رمزنگاری GPG`,
+            bodyEn: `Monitor with ps and top (1, 5, 15-min load averages); control jobs with jobs -l, background (&), nohup, kill signals, and renice (-20 highest to 19 lowest). Enforce process limits with ulimit -u. Schedule recurring tasks in cron (min hour day month dow cmd). OpenSSH keys live in ~/.ssh/ (deploy via ssh-copy-id into ~/.ssh/authorized_keys; remote hosts tracked in ~/.ssh/known_hosts). GPG handles asymmetric keys via --gen-key, --export, --import, and --gen-revoke.`,
+            bodyFa: `دستور top بار پردازشی ۱، ۵ و ۱۵ دقیقه‌ای را نشان می‌دهد. اولویت اجرا با renice بین ۲۰- (بالاترین) تا ۱۹ (کمترین) تنظیم می‌شود و ulimit -u تعداد پردازش مجاز کاربر را محدود می‌کند. برای اتصال بدون رمز SSH کلید عمومی با ssh-copy-id به authorized_keys سرور منتقل می‌شود.`,
+            calloutEn: `Security Alert: Ctrl+C cannot stop a job launched with nohup because it is detached from the console.`,
+            calloutFa: `نکته: پردازش‌های اجراشده با nohup از ترمینال جدا می‌شوند و با Ctrl+C متوقف نمی‌شوند.`
+          }
+        ],
+        concepts: [
+          { id: `lpic-c1`, term: `vim Modes (Command / Insert / Ex)`, defEn: `vim switches between Command (normal) navigation, Insert (edit) typing, and Ex (:wq) colon commands.`, defFa: `ویرایشگر vim دارای حالت‌های Command (عادی)، Insert (ویرایش) و Ex (دستورات دو نقطه) است.` },
+          { id: `lpic-c2`, term: `wc, uniq, grep & sed`, defEn: `wc counts lines/words/bytes; uniq strips adjacent duplicates; grep matches BRE/ERE regex; sed edits streams.`, defFa: `wc شمارش خطوط/کلمات/بایت‌ها، uniq حذف تکرارهای مجاور، grep جستجوی الگو و sed ویرایش جریانی متن است.` },
+          { id: `lpic-c3`, term: `RPM/YUM vs DPKG/APT & ldd`, defEn: `RPM/yum/zypper serve Red Hat/SUSE; dpkg/apt serve Debian/Ubuntu; ldd lists shared library dependencies.`, defFa: `مدیریت بسته در Red Hat با rpm/yum و در Debian با dpkg/apt است؛ ldd کتابخانه‌های مشترک وابسته را نشان می‌دهد.` },
+          { id: `lpic-c4`, term: `GRUB 2, systemd & SysVinit Runlevels`, defEn: `GRUB2 configures via /etc/grub.d/ + update-grub; systemd uses targets; SysVinit defines runlevels in /etc/inittab.`, defFa: `GRUB2 با /etc/grub.d و update-grub تنظیم می‌شود؛ systemd از target و SysVinit از /etc/inittab استفاده می‌کند.` },
+          { id: `lpic-c5`, term: `Octal chmod & umask 0022`, defEn: `umask subtracts permissions from base 666 (files) and 777 (directories), yielding 644 and 755 under 0022.`, defFa: `مقدار umask از ۶۶۶ برای فایل و ۷۷۷ برای پوشه کم می‌شود؛ با ۰۲۲ مجوزهای ۶۴۴ و ۷۵۵ ساخته می‌شود.` },
+          { id: `lpic-c6`, term: `SUID (4000), SGID (2000), Sticky (1000)`, defEn: `Special permission bits elevating execution owner/group or restricting file deletion in shared directories like /tmp.`, defFa: `بیت‌های ویژه برای اجرای برنامه با مجوز مالک/گروه یا جلوگیری از حذف فایل دیگران در پوشه /tmp.` },
+          { id: `lpic-c7`, term: `Hard Links & tar -g Snapshots`, defEn: `Hard links share identical inode numbers; tar -g .snar tracks metadata for incremental backups.`, defFa: `پیوندهای سخت شماره inode یکسان دارند؛ سوئیچ -g در tar فایل snapshot برای بکاپ افزایشی می‌سازد.` },
+          { id: `lpic-c8`, term: `OpenSSH Keys, ulimit -u & GPG`, defEn: `ssh-keygen + ssh-copy-id automate key auth; ulimit -u caps per-user processes; gpg manages key pairs and revocation.`, defFa: `تولید و انتقال کلید با ssh-keygen و ssh-copy-id، محدودیت پردازش با ulimit -u و مدیریت کلید GPG.` }
+        ],
+        labs: [
+          {
+            step: `01`,
+            titleEn: `Filter Accounts & Create Incremental Backup`,
+            titleFa: `فیلتر کاربران سیستم و تهیه بکاپ افزایشی با tar`,
+            descEn: `Audit shell-enabled users with grep + tee, then create a full and incremental tar archive using a .snar snapshot.`,
+            descFa: `استخراج کاربران دارای شل فعال با grep و tee و ساخت آرشیو افزایشی.`,
+            code: `grep -v nologin$ /etc/passwd | tee BashUsers.txt\ntar -g FullArchive.snar -Jcvf Project_Full.txz Project*.txt\ntar -g FullArchive.snar -Jcvf Project_Inc.txz Project*.txt`
+          },
+          {
+            step: `02`,
+            titleEn: `Inspect Permissions, umask & Hard Links`,
+            titleFa: `تنظیم مجوزها، بررسی umask و ساخت پیوند سخت`,
+            descEn: `Verify default umask, set SUID/Sticky permissions, and verify matching inodes across hard links.`,
+            descFa: `بررسی umask، اعمال مجوز ویژه و مشاهده شماره inode یکسان در پیوند سخت.`,
+            code: `umask\ntouch OriginalFile.txt && ln OriginalFile.txt HardLinkFile.txt\nls -i OriginalFile.txt HardLinkFile.txt\nchmod 1777 /tmp/shared_drop`
+          },
+          {
+            step: `03`,
+            titleEn: `Deploy OpenSSH Keys & Generate GPG Keys`,
+            titleFa: `راه‌اندازی احراز هویت کلید SSH و ساخت کلید GPG`,
+            descEn: `Generate an RSA SSH keypair, push the public key to ~/.ssh/authorized_keys, and initialize GPG keys.`,
+            descFa: `ایجاد جفت‌کلید SSH، انتقال آن به سرور و تولید کلید رمزنگاری GPG.`,
+            code: `ssh-keygen -t rsa -b 4096\nssh-copy-id user@remote-host\ngpg --gen-key\ngpg --gen-revoke user@example.com > revoke.asc`
+          }
+        ],
+        sandboxType: `chmod`,
+        quiz: [
+          {
+            id: `lpic-q1`,
+            qEn: `You need to determine if the fortytwo.sh program is in a $PATH directory. Which commands will assist in this task?`,
+            qFa: `برای اینکه بررسی کنید آیا برنامه fortytwo.sh در یکی از مسیرهای متغیر $PATH قرار دارد، کدام گزینه صحیح است؟`,
+            optsEn: [`which fortytwo.sh, echo $PATH, and running fortytwo.sh`, `cat fortytwo.sh only`, `/usr/bin/fortytwo.sh only`, `ls -l fortytwo.sh only`],
+            optsFa: [`دستورات which fortytwo.sh، echo $PATH و اجرای مستقیم fortytwo.sh`, `فقط دستور cat fortytwo.sh`, `فقط اجرای /usr/bin/fortytwo.sh`, `فقط ls -l fortytwo.sh`],
+            answer: 0,
+            expEn: `which searches $PATH directories directly; echo $PATH displays the directories searched; invoking fortytwo.sh tests whether the shell locates it in $PATH.`,
+            expFa: `دستور which مسیرهای $PATH را جستجو می‌کند، echo $PATH فهرست آن‌ها را نشان می‌دهد و اجرای مستقیم نام فایل، وجود آن در $PATH را می‌آزماید.`
+          },
+          {
+            id: `lpic-q2`,
+            qEn: `The wc utility displays "2020 6786 11328" for a Unicode-encoded text file MyUCode.txt. Which statement is accurate?`,
+            qFa: `دستور wc برای یک فایل متنی یونیکد خروجی «2020 6786 11328» را نمایش می‌دهد. کدام مورد صحیح است؟`,
+            optsEn: [`The file has 2,020 lines and 6,786 words (11,328 is bytes, not characters)`, `The file has 2,020 characters and 11,328 lines`, `The file has 6,786 lines and 2,020 words`, `The file has 11,328 words`],
+            optsFa: [`فایل دارای ۲٬۰۲۰ خط و ۶٬۷۸۶ کلمه است (عدد ۱۱٬۳۲۸ تعداد بایت است نه کاراکتر)`, `فایل ۲٬۰۲۰ کاراکتر و ۱۱٬۳۲۸ خط دارد`, `فایل ۶٬۷۸۶ خط و ۲٬۰۲۰ کلمه دارد`, `فایل ۱۱٬۳۲۸ کلمه دارد`],
+            answer: 0,
+            expEn: `Without options, wc outputs lines, words, and bytes in that order. Because the file uses Unicode, bytes (11,328) do not necessarily equal character count.`,
+            expFa: `خروجی پیش‌فرض wc به ترتیب خطوط، کلمات و بایت‌هاست. در فایل یونیکد تعداد بایت‌ها لزوماً برابر تعداد کاراکترها نیست.`
+          },
+          {
+            id: `lpic-q3`,
+            qEn: `Which ulimit option restricts the maximum number of processes each user can start on a Linux server?`,
+            qFa: `کدام سوئیچ دستور ulimit حداکثر تعداد پردازش‌هایی را که هر کاربر می‌تواند اجرا کند محدود می‌سازد؟`,
+            optsEn: [`-a`, `-l`, `-t`, `-u`],
+            optsFa: [`سوئیچ -a`, `سوئیچ -l`, `سوئیچ -t`, `سوئیچ -u`],
+            answer: 3,
+            expEn: `ulimit -u sets the max user processes limit (-a displays current settings, -l locks memory, -t caps CPU time).`,
+            expFa: `سوئیچ -u حداکثر تعداد پردازش‌های کاربر را تعیین می‌کند (-a نمایش تنظیمات، -l حافظه قفل‌شده و -t زمان CPU است).`
+          },
+          {
+            id: `lpic-q4`,
+            qEn: `An admin has just cloned 10 VMs from a single image to run on the same local network segment. Which items must be checked and modified?`,
+            qFa: `یک مدیر سیستم ۱۰ ماشین مجازی را از یک ایمیج یکسان کلون کرده تا در یک شبکه محلی اجرا شوند. کدام موارد باید تغییر یابند؟`,
+            optsEn: [`NIC MAC address, Host name, and Machine ID`, `VM template and CPU extensions only`, `Only the root password`, `Only the swap partition`],
+            optsFa: [`آدرس MAC کارت شبکه، نام میزبان (Hostname) و Machine ID`, `فقط قالب VM و افزونه‌های CPU`, `فقط رمز عبور root`, `فقط پارتیشن swap`],
+            answer: 0,
+            expEn: `Cloned VMs running together on the same LAN require unique NIC MAC addresses, unique hostnames, and unique D-Bus machine IDs.`,
+            expFa: `ماشین‌های کلون‌شده در یک سگمنت شبکه نیازمند آدرس MAC یکتا، Hostname یکتا و Machine ID منحصربه‌فرد هستند.`
+          },
+          {
+            id: `lpic-q5`,
+            qEn: `Which of the following is NOT one of the three standard vim editor modes?`,
+            qFa: `کدام گزینه جزو حالت‌های سه‌گانه استاندارد ویرایشگر vim نیست؟`,
+            optsEn: [`Command (Normal) mode`, `Insert (Edit) mode`, `Ex (Colon) mode`, `Change mode`],
+            optsFa: [`حالت Command (عادی)`, `حالت Insert (ویرایش)`, `حالت Ex (دستورات دو نقطه)`, `حالت Change`],
+            answer: 3,
+            expEn: `vim's three modes are Command (normal), Insert (edit/entry), and Ex (colon commands). Change mode does not exist.`,
+            expFa: `سه حالت اصلی vim عبارت‌اند از Command، Insert و Ex؛ حالتی به نام Change در vim وجود ندارد.`
+          }
+        ]
+      },
+      {
+        id: `mcsa`,
+        code: `COURSE 03 // DAYS 4–5`,
+        codeFa: `دوره ۰۳ // روزهای ۴ و ۵`,
+        examTag: `MCSA Active Directory & Server`,
+        examTagFa: `آزمون MCSA و سرویس‌های ویندوز سرور`,
+        titleEn: `MCSA Windows Server & Active Directory`,
+        titleFa: `مدیریت ویندوز سرور و اکتیو دایرکتوری`,
+        summaryEn: `Master AD DS forest/domain topology, the 5 FSMO roles, Kerberos time sync, Read-Only Domain Controllers (RODCs), LSDOU Group Policy precedence, FGPP, DNS/DHCP, and Defender Firewall.`,
+        summaryFa: `تسلط بر ساختار Forest و Domain، پنج نقش FSMO، همگام‌سازی زمان Kerberos، کنترلرهای فقط‌خواندنی RODC، ترتیب اعمال GPO (LSDOU)، سیاست رمز عبور FGPP، DNS/DHCP و فایروال ویندوز.`,
+        modules: [
+          {
+            titleEn: `AD DS Topology, Kerberos & RODCs`,
+            titleFa: `ساختار AD DS، احراز هویت Kerberos و RODC`,
+            bodyEn: `An Active Directory Forest is the ultimate security boundary. Child domains form contiguous DNS namespaces, while Organizational Units (OUs) delegate admin rights and link GPOs. Kerberos is the default auth protocol using Ticket Granting Tickets (TGTs) from the KDC. Read-Only Domain Controllers (RODCs) store a read-only AD database without caching user credential hashes by default—ideal for physically less-secure branch offices.`,
+            bodyFa: `جنگل (Forest) مرز نهایی امنیت در اکتیو دایرکتوری است. دامنه‌های فرزند فضای نام DNS پیوسته می‌سازند و OUها برای تفویض اختیار و اتصال GPO به کار می‌روند. Kerberos پروتکل پیش‌فرض احراز هویت با بلیت TGT است. RODC نسخه فقط‌خواندنی پایگاه داده را نگه می‌دارد و به طور پیش‌فرض هش رمز کاربران را ذخیره نمی‌کند.`,
+            calloutEn: `Branch Office Rule: Deploy RODCs in low-physical-security sites so stolen hardware does not leak domain credential hashes.`,
+            calloutFa: `قاعده شعبات: در دفاتر فاقد امنیت فیزیکی بالا از RODC استفاده کنید تا سرقت سرور منجر به افشای هش اعتبارنامه‌ها نشود.`
+          },
+          {
+            titleEn: `The 5 FSMO Roles (Forest vs. Domain)`,
+            titleFa: `پنج نقش FSMO (سطح Forest در برابر سطح Domain)`,
+            bodyEn: `Flexible Single Master Operation roles split across two scopes. Forest-wide (2 roles): Schema Master and Domain Naming Master. Domain-wide (3 roles): PDC Emulator (primary domain time server for Kerberos, password updates, immediate account lockouts), RID Master (allocates relative ID pools), and Infrastructure Master (cross-domain references).`,
+            bodyFa: `نقش‌های FSMO در دو سطح تقسیم می‌شوند: دو نقش در سطح کل Forest شامل Schema Master و Domain Naming Master؛ و سه نقش در سطح هر Domain شامل PDC Emulator (سرور زمان اصلی برای Kerberos، تغییرات رمز و قفل فوری حساب)، RID Master و Infrastructure Master.`,
+            calloutEn: `Kerberos Sync: Time drift breaks Kerberos tickets—the PDC Emulator acts as the domain's primary time authority.`,
+            calloutFa: `نکته Kerberos: اختلاف ساعت باعث شکست احراز هویت Kerberos می‌شود؛ PDC Emulator مرجع اصلی زمان دامنه است.`
+          },
+          {
+            titleEn: `Group Policy (LSDOU) & FGPP`,
+            titleFa: `سیاست‌های گروهی (LSDOU) و FGPP`,
+            bodyEn: `Group Policy Objects evaluate in strict LSDOU order: Local → Site → Domain → Organizational Unit (OU). Later policies overwrite conflicting earlier settings. Refine scope using Security Filtering, WMI Filtering, or AppLocker. To apply stricter password length and lockout policies to executive accounts without splitting the domain, use Fine-Grained Password Policy (FGPP) via Password Settings Objects (PSOs).`,
+            bodyFa: `ترتیب پردازش GPO بر اساس الگوی LSDOU است: Local ← Site ← Domain ← OU (تنظیمات بعدی جایگزین قبلی‌ها می‌شوند). با WMI/Security Filtering هدف‌گذاری دقیق‌تر می‌شود. برای اعمال قوانین رمز عبور سخت‌گیرانه‌تر برای مدیران بدون ایجاد دامنه جدید، از Fine-Grained Password Policy (FGPP) استفاده می‌شود.`,
+            calloutEn: `FGPP Advantage: Eliminates the need to create a separate domain just for stricter password rules.`,
+            calloutFa: `مزیت FGPP: نیاز به ساخت دامنه مجزا صرفاً برای سیاست‌های رمز عبور متفاوت را برطرف می‌کند.`
+          },
+          {
+            titleEn: `Server Services & Defender Firewall`,
+            titleFa: `سرویس‌های شبکه و فایروال پیشرفته ویندوز`,
+            bodyEn: `Windows Defender Firewall with Advanced Security controls inbound and outbound network traffic according to configured rules. Core server maintenance also relies on DNS Aging and Scavenging to purge stale records, DHCP DORA (Discover, Offer, Request, Acknowledge) lease management, and RAID storage subsystems.`,
+            bodyFa: `فایروال Windows Defender with Advanced Security ترافیک ورودی و خروجی شبکه را بر اساس قوانین پیکربندی‌شده کنترل می‌کند. همچنین DNS Aging/Scavenging برای پاک‌سازی رکوردهای قدیمی، فرآیند DORA در DHCP و زیرسیستم‌های ذخیره‌سازی RAID از ارکان نگهداری سرور هستند.`,
+            calloutEn: `Audit Command: Run gpresult /r to verify which GPOs actually applied to a target user or computer.`,
+            calloutFa: `دستور ممیزی: برای مشاهده GPOهای اعمال‌شده روی سیستم، دستور gpresult /r را اجرا کنید.`
+          }
+        ],
+        concepts: [
+          { id: `mcsa-c1`, term: `Forest-Wide FSMO Roles (2)`, defEn: `Schema Master and Domain Naming Master—one of each exists per Active Directory forest.`, defFa: `دو نقش در سطح کل Forest: Schema Master و Domain Naming Master.` },
+          { id: `mcsa-c2`, term: `Domain-Wide FSMO Roles (3)`, defEn: `PDC Emulator (time sync & passwords), RID Master, and Infrastructure Master per domain.`, defFa: `سه نقش در سطح هر Domain: PDC Emulator (زمان و رمز عبور)، RID Master و Infrastructure Master.` },
+          { id: `mcsa-c3`, term: `GPO Processing Order (LSDOU)`, defEn: `Local → Site → Domain → OU; settings evaluated later override conflicting earlier rules.`, defFa: `ترتیب اعمال GPO به صورت Local ← Site ← Domain ← OU است که موارد بعدی بر قبلی‌ها غلبه می‌کنند.` },
+          { id: `mcsa-c4`, term: `Read-Only Domain Controller (RODC)`, defEn: `Holds a read-only AD database copy without caching hashes by default; suited for branch offices.`, defFa: `نگهداری کپی فقط‌خواندنی از پایگاه داده AD بدون ذخیره پیش‌فرض هش‌ها؛ مناسب برای شعبات.` },
+          { id: `mcsa-c5`, term: `Fine-Grained Password Policy (FGPP)`, defEn: `Assigns custom password length and lockout rules via PSOs to specific users or groups inside one domain.`, defFa: `تعریف قوانین رمز عبور و قفل حساب اختصاصی (PSO) برای گروه‌های خاص در یک دامنه.` },
+          { id: `mcsa-c6`, term: `Windows Defender Firewall Rules`, defEn: `Controls inbound and outbound network traffic according to configured security rules.`, defFa: `کنترل ترافیک ورودی و خروجی شبکه مطابق قوانین امنیتی پیکربندی‌شده.` },
+          { id: `mcsa-c7`, term: `DNS Scavenging & DHCP DORA`, defEn: `DNS Aging/Scavenging purges stale records; DHCP assigns leases via Discover-Offer-Request-Acknowledge.`, defFa: `پاک‌سازی رکوردهای قدیمی DNS با Scavenging و تخصیص آدرس DHCP با چرخه DORA.` }
+        ],
+        labs: [
+          {
+            step: `01`,
+            titleEn: `Query FSMO Roles & Check Kerberos Time Sync`,
+            titleFa: `استعلام نقش‌های FSMO و بررسی همگام‌سازی زمان Kerberos`,
+            descEn: `Identify which Domain Controllers hold the 5 FSMO roles and verify Kerberos ticket/time status.`,
+            descFa: `مشاهده دارندگان نقش‌های FSMO و بررسی وضعیت ساعت و بلیت‌های Kerberos.`,
+            code: `netdom query fsmo\nw32tm /query /status\nklist`
+          },
+          {
+            step: `02`,
+            titleEn: `Audit Resultant Set of Policy (LSDOU)`,
+            titleFa: `بررسی سیاست‌های GPO اعمال‌شده (LSDOU)`,
+            descEn: `Export and inspect applied Computer and User GPOs to troubleshoot precedence conflicts.`,
+            descFa: `گزارش‌گیری از GPOهای اعمال‌شده برای عیب‌یابی تداخل قوانین.`,
+            code: `gpresult /r\ngpresult /h C:\\Temp\\gpo-report.html`
+          },
+          {
+            step: `03`,
+            titleEn: `Inspect Windows Defender Firewall Rules`,
+            titleFa: `بازرسی قوانین فایروال پیشرفته ویندوز`,
+            descEn: `Verify active firewall profiles and inbound/outbound rule enforcement from PowerShell or CMD.`,
+            descFa: `نمایش وضعیت پروفایل‌ها و قوانین فایروال ویندوز.`,
+            code: `netsh advfirewall show allprofiles\nGet-NetFirewallRule -Enabled True | Select-Object DisplayName, Direction, Action`
+          }
+        ],
+        sandboxType: `lsdou`,
+        quiz: [
+          {
+            id: `mcsa-q1`,
+            qEn: `Which two Flexible Single Master Operation (FSMO) roles exist at the Forest-wide level rather than the Domain-wide level?`,
+            qFa: `کدام دو نقش FSMO در سطح کل Forest (و نه فقط یک Domain) قرار دارند؟`,
+            optsEn: [`RID Master & PDC Emulator`, `Schema Master & Domain Naming Master`, `Infrastructure Master & RID Master`, `PDC Emulator & Infrastructure Master`],
+            optsFa: [`RID Master و PDC Emulator`, `Schema Master و Domain Naming Master`, `Infrastructure Master و RID Master`, `PDC Emulator و Infrastructure Master`],
+            answer: 1,
+            expEn: `Active Directory has 2 forest-wide FSMO roles (Schema Master and Domain Naming Master) and 3 domain-wide roles (PDC Emulator, RID Master, Infrastructure Master).`,
+            expFa: `دو نقش در سطح Forest (Schema Master و Domain Naming Master) و سه نقش در سطح Domain وجود دارند.`
+          },
+          {
+            id: `mcsa-q2`,
+            qEn: `What is the standard processing order for Group Policy Objects (GPOs) applied to a domain-joined computer?`,
+            qFa: `ترتیب استاندارد اعمال سیاست‌های گروهی (GPO) بر روی یک سیستم عضو دامنه چیست؟`,
+            optsEn: [`Domain → Local → Site → OU`, `OU → Domain → Local → Site`, `Local → Site → Domain → Organizational Unit (OU)`, `Site → OU → Local → Domain`],
+            optsFa: [`Domain ← Local ← Site ← OU`, `OU ← Domain ← Local ← Site`, `Local ← Site ← Domain ← Organizational Unit (OU)`, `Site ← OU ← Local ← Domain`],
+            answer: 2,
+            expEn: `GPOs process in LSDOU order (Local → Site → Domain → OU). Settings evaluated later overwrite conflicting earlier settings.`,
+            expFa: `ترتیب اعمال LSDOU است و تنظیمات مراحل بعدی بر تنظیمات متناقض قبلی غلبه می‌کنند.`
+          },
+          {
+            id: `mcsa-q3`,
+            qEn: `Which domain-wide FSMO role acts as the primary time server for Kerberos authentication and processes password updates?`,
+            qFa: `کدام نقش FSMO در سطح دامنه به عنوان سرور زمان اصلی برای Kerberos و پردازش تغییرات رمز عبور عمل می‌کند؟`,
+            optsEn: [`Schema Master`, `Infrastructure Master`, `RID Master`, `PDC Emulator`],
+            optsFa: [`Schema Master`, `Infrastructure Master`, `RID Master`, `PDC Emulator`],
+            answer: 3,
+            expEn: `The PDC Emulator manages domain time synchronization (vital for Kerberos tickets), password changes, and immediate account lockouts.`,
+            expFa: `نقش PDC Emulator مسئول همگام‌سازی زمان دامنه برای Kerberos، مدیریت تغییرات رمز و قفل فوری حساب‌هاست.`
+          },
+          {
+            id: `mcsa-q4`,
+            qEn: `Which type of Domain Controller holds a read-only copy of the AD database and is recommended for physically less-secure branch offices?`,
+            qFa: `کدام نوع Domain Controller نسخه فقط‌خواندنی از پایگاه داده AD را نگه می‌دارد و برای شعبات با امنیت فیزیکی کمتر توصیه می‌شود؟`,
+            optsEn: [`Primary Domain Controller (PDC)`, `Read-Only Domain Controller (RODC)`, `Schema Controller`, `Global Catalog Proxy`],
+            optsFa: [`Primary Domain Controller (PDC)`, `Read-Only Domain Controller (RODC)`, `Schema Controller`, `Global Catalog Proxy`],
+            answer: 1,
+            expEn: `RODCs maintain a read-only AD database copy and do not cache user credential hashes by default.`,
+            expFa: `RODC کپی فقط‌خواندنی پایگاه داده را نگه می‌دارد و به صورت پیش‌فرض هش رمز کاربران را ذخیره نمی‌کند.`
+          },
+          {
+            id: `mcsa-q5`,
+            qEn: `An organization wants stricter password length and lockout rules for executive accounts without creating a new domain. Which feature provides this?`,
+            qFa: `سازمانی می‌خواهد بدون ساخت دامنه جدید، قوانین سخت‌گیرانه‌تری برای رمز عبور مدیران اعمال کند. کدام قابلیت این امکان را می‌دهد؟`,
+            optsEn: [`WMI Filtering`, `AppLocker Policy`, `Fine-Grained Password Policy (FGPP)`, `GPO Security Filtering`],
+            optsFa: [`فیلتر WMI`, `سیاست AppLocker`, `سیاست رمز عبور دقیق (FGPP)`, `فیلتر امنیتی GPO`],
+            answer: 2,
+            expEn: `FGPP lets administrators attach Password Settings Objects (PSOs) with custom password and lockout rules to specific users or security groups inside one domain.`,
+            expFa: `قابلیت FGPP از طریق Password Settings Objects قوانین رمز عبور و قفل حساب اختصاصی را در همان دامنه اعمال می‌کند.`
+          },
+          {
+            id: `mcsa-q6`,
+            qEn: `What is the main purpose of Windows Defender Firewall with Advanced Security policies?`,
+            qFa: `هدف اصلی سیاست‌های فایروال پیشرفته ویندوز (Windows Defender Firewall with Advanced Security) چیست؟`,
+            optsEn: [`To create Active Directory forests`, `To control inbound and outbound network traffic according to configured rules`, `To manage DNS aging and scavenging`, `To assign FSMO roles`],
+            optsFa: [`ایجاد جنگل‌های Active Directory`, `کنترل ترافیک ورودی و خروجی شبکه مطابق قوانین پیکربندی‌شده`, `مدیریت DNS Aging`, `تخصیص نقش‌های FSMO`],
+            answer: 1,
+            expEn: `Windows Defender Firewall with Advanced Security filters inbound and outbound network packets based on configured rules.`,
+            expFa: `این فایروال ترافیک شبکه ورودی و خروجی را بر پایه قوانین امنیتی تعریف‌شده کنترل می‌کند.`
+          }
+        ]
+      },
+      {
+        id: `pyceh`,
+        code: `COURSE 04 // DAYS 6–8`,
+        codeFa: `دوره ۰۴ // روزهای ۶ تا ۸`,
+        examTag: `Python Security & CEH`,
+        examTagFa: `پایتون امنیتی و مبانی CEH`,
+        titleEn: `Python Security Automation & CEH Auditing`,
+        titleFa: `اسکریپت‌نویسی پایتون و ممیزی امنیتی CEH`,
+        summaryEn: `Automate log analysis and socket checks in Python (re and socket modules), perform OSINT and nmap/lsof auditing, and dissect web vulnerabilities (XSS, CSRF, SSRF, Command Injection).`,
+        summaryFa: `خودکارسازی تحلیل لاگ و بررسی سوکت در پایتون (ماژول‌های re و socket)، اجرای OSINT و ممیزی پورت‌ها با nmap و lsof، و تحلیل آسیب‌پذیری‌های وب (XSS، CSRF، SSRF و تزریق دستور).`,
+        modules: [
+          {
+            titleEn: `Python Log Parsing (re) & Socket Scripting`,
+            titleFa: `تحلیل لاگ با Regex و برنامه‌نویسی سوکت در پایتون`,
+            bodyEn: `Security analysts automate triage by reading system logs (/var/log/messages, auth logs) with Python File I/O and extracting IPv4 addresses or failed login patterns via the built-in re module. The socket module enables custom TCP port checkers, banner grabbers, and service reachability scripts.`,
+            bodyFa: `تحلیلگران امنیت برای استخراج خودکار آدرس‌های IP و رخدادهای لاگ از ماژول re (عبارات باقاعده) در پایتون استفاده می‌کنند. ماژول socket نیز امکان ساخت اسکریپت‌های بررسی پورت TCP و دریافت بنر سرویس‌ها را فراهم می‌سازد.`,
+            calloutEn: `Regex Habit: Always use raw Python strings (r'...') for regex patterns so backslashes are not double-escaped.`,
+            calloutFa: `نکته کدنویسی: برای الگوهای regex در پایتون از رشته خام (r'...') استفاده کنید.`
+          },
+          {
+            titleEn: `Reconnaissance, Port Scanning & Local Auditing`,
+            titleFa: `شناسایی، اسکن پورت و ممیزی سرویس‌های محلی`,
+            bodyEn: `CEH reconnaissance contrasts Passive OSINT (public records without touching target) against Active probing. nmap discovers open ports, service versions (-sV), and scripts (-sC). Locally on Linux, audit open sockets and binaries with ss, netstat, lsof (e.g., lsof -iUDP), and fuser—essential for spotting Living-off-the-Land activity.`,
+            bodyFa: `در شناسایی (Recon)، روش غیرفعال OSINT بدون تماس مستقیم با هدف اطلاعات جمع‌آوری می‌کند و اسکن فعال با nmap پورت‌ها و نسخه سرویس‌ها (-sV) را می‌سنجد. در سطح میزبان لینوکسی، ابزارهای ss، lsof (مانند lsof -iUDP) و fuser اتصال‌های باز را به پردازش‌ها مرتبط می‌سازند.`,
+            calloutEn: `Linux Principle: Because Linux treats network sockets as files, lsof reveals which PID owns an open UDP/TCP socket.`,
+            calloutFa: `اصل لینوکسی: از آنجا که سوکت‌های شبکه در لینوکس به عنوان فایل تلقی می‌شوند، دستور lsof پردازش مالک هر سوکت را نمایش می‌دهد.`
+          },
+          {
+            titleEn: `XSS (Stored vs Reflected) & CSRF`,
+            titleFa: `حملات XSS (ذخیره‌شده/بازتابی) و CSRF`,
+            bodyEn: `Cross-Site Scripting executes attacker JavaScript in a victim's browser: Stored XSS persists the payload in a database for every visitor, while Reflected XSS bounces the payload immediately from a crafted URL parameter. Cross-Site Request Forgery (CSRF) tricks an authenticated browser into submitting state-changing requests using its active session cookies.`,
+            bodyFa: `در XSS ذخیره‌شده (Stored) کد مخرب در پایگاه داده ذخیره می‌شود و برای تمام کاربران اجرا می‌گردد، اما در نوع بازتابی (Reflected) از طریق لینک دست‌کاری‌شده فوراً به کاربر برمی‌گردد. در CSRF مرورگر کاربرِ لاگین‌شده بدون اطلاع او درخواست تغییر وضعیت ارسال می‌کند.`,
+            calloutEn: `Defense Split: Prevent XSS with context-aware output encoding/CSP; prevent CSRF with anti-CSRF tokens and SameSite cookies.`,
+            calloutFa: `تفکیک دفاعی: XSS با کدگذاری خروجی و CSP و حمله CSRF با توکن ضدجعل و کوکی SameSite مهار می‌شود.`
+          },
+          {
+            titleEn: `SSRF, Command Injection & Blind Delay Detection`,
+            titleFa: `حملات SSRF، تزریق دستور و تشخیص تاخیر زمانی`,
+            bodyEn: `Server-Side Request Forgery (SSRF) abuses a vulnerable server to issue requests toward internal metadata endpoints or restricted backend hosts. OS Command Injection executes shell commands via unsanitized input; when output is hidden (blind), testers inject sleep/ping delays and measure response timing with Curl or web proxies.`,
+            bodyFa: `در SSRF مهاجم سرور آسیب‌پذیر را وادار می‌کند به سمت سرویس‌های داخلی یا متادیتا درخواست بفرستد. در تزریق دستور (Command Injection)، اگر خروجی نمایش داده نشود (Blind)، مهاجم با دستورات تاخیر زمانی مثل sleep زمان پاسخ را با curl یا پروکسی وب می‌سنجد.`,
+            calloutEn: `Key Contrast: CSRF exploits the victim's browser trust; SSRF exploits the target server's network trust.`,
+            calloutFa: `تفاوت کلیدی: CSRF از اعتماد به مرورگر کاربر و SSRF از دسترسی شبکه‌ای خود سرور سوءاستفاده می‌کند.`
+          }
+        ],
+        concepts: [
+          { id: `py-c1`, term: `Python re Module (Log Parsing)`, defEn: `Standard library regex engine used to match IPs, timestamps, and failed auth events in log files.`, defFa: `ماژول استاندارد عبارات باقاعده در پایتون برای استخراج الگوها از فایل‌های لاگ.` },
+          { id: `py-c2`, term: `Python socket Module`, defEn: `Provides low-level TCP/UDP networking interfaces for banner grabbing and port connectivity checks.`, defFa: `ماژول شبکه پایتون برای اتصال TCP/UDP، دریافت بنر سرویس و بررسی پورت.` },
+          { id: `py-c3`, term: `Active vs Passive OSINT & nmap`, defEn: `Passive OSINT gathers public intel silently; nmap actively probes ports, service versions, and OS fingerprints.`, defFa: `OSINT غیرفعال بدون تماس با هدف و اسکن فعال nmap برای کشف پورت‌ها و سرویس‌ها.` },
+          { id: `py-c4`, term: `lsof & fuser Socket Auditing`, defEn: `Traces open network files/sockets back to owning PIDs and users (e.g., lsof -iUDP).`, defFa: `ردیابی فایل‌ها و سوکت‌های باز شبکه تا شناسه پردازش مالک آن‌ها (مثلاً lsof -iUDP).` },
+          { id: `py-c5`, term: `Stored vs Reflected XSS`, defEn: `Stored XSS saves malicious scripts on the server; Reflected XSS echoes payloads directly in the HTTP response.`, defFa: `در XSS ذخیره‌شده کد روی سرور می‌ماند؛ در نوع بازتابی همان لحظه در پاسخ HTTP برمی‌گردد.` },
+          { id: `py-c6`, term: `CSRF vs SSRF`, defEn: `CSRF forces a user's browser to act; SSRF forces the server to send requests to internal/external targets.`, defFa: `CSRF مرورگر کاربر و SSRF خود سرور را وادار به ارسال درخواست ناخواسته می‌کند.` },
+          { id: `py-c7`, term: `Command Injection & Blind Delay`, defEn: `Executing OS commands through vulnerable parameters; detected blindly via sleep/time-delay timing.`, defFa: `اجرای دستور سیستم‌عامل از طریق ورودی نامعتبر و تشخیص کور آن با سنجش زمان تاخیر.` }
+        ],
+        labs: [
+          {
+            step: `01`,
+            titleEn: `Python Regex Auth Log Extractor`,
+            titleFa: `استخراج آدرس‌های IP مشکوک از لاگ با پایتون`,
+            descEn: `Parse sample log lines with Python's re module to count repeated failed SSH source IPs.`,
+            descFa: `استفاده از ماژول re برای یافتن آدرس‌های IP در لاگ‌های ناموفق.`,
+            code: `import re\nfrom collections import Counter\n\nlog_lines = [\n    "Failed password for root from 192.0.2.45 port 51234 ssh2",\n    "Failed password for admin from 192.0.2.45 port 51238 ssh2"\n]\nip_pattern = re.compile(r"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b")\nips = [m.group(0) for line in log_lines if (m := ip_pattern.search(line))]\nprint(Counter(ips))`
+          },
+          {
+            step: `02`,
+            titleEn: `Python TCP Port & Banner Checker`,
+            titleFa: `بررسی پورت TCP و دریافت بنر با ماژول socket`,
+            descEn: `Use socket with an explicit timeout to probe authorized test ports.`,
+            descFa: `اتصال به پورت هدف با زمان انقضای مشخص در پایتون.`,
+            code: `import socket\n\nwith socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n    s.settimeout(2.0)\n    if s.connect_ex(("127.0.0.1", 22)) == 0:\n        print("Port 22 open:", s.recv(128).decode(errors="ignore"))`
+          },
+          {
+            step: `03`,
+            titleEn: `Audit Sockets & Measure HTTP Response Timing`,
+            titleFa: `ممیزی سوکت‌های UDP/TCP و سنجش زمان پاسخ HTTP`,
+            descEn: `Trace active sockets with lsof and inspect response latency with curl.`,
+            descFa: `بررسی سوکت‌ها با lsof و اندازه‌گیری زمان پاسخ وب‌سرور با curl.`,
+            code: `lsof -iUDP\nnmap -sV -p 22,80,443 127.0.0.1\ncurl -s -o /dev/null -w "time_total=%{time_total}s\\n" http://127.0.0.1/`
+          }
+        ],
+        sandboxType: `regex`,
+        quiz: [
+          {
+            id: `py-q1`,
+            qEn: `Which built-in Python module is used to extract IP patterns and structured fields from /var/log/messages?`,
+            qFa: `کدام ماژول داخلی پایتون برای استخراج الگوهای IP و فیلدهای متنی از فایل‌های لاگ استفاده می‌شود؟`,
+            optsEn: [`socket`, `re`, `os.path`, `math`],
+            optsFa: [`ماژول socket`, `ماژول re`, `ماژول os.path`, `ماژول math`],
+            answer: 1,
+            expEn: `The re module provides regular expression matching for log analysis and text parsing.`,
+            expFa: `ماژول re موتور عبارات باقاعده پایتون برای تحلیل و استخراج متن از لاگ‌هاست.`
+          },
+          {
+            id: `py-q2`,
+            qEn: `Because Linux treats network connections and sockets as files, which command audits open UDP sockets and the processes holding them?`,
+            qFa: `از آنجا که لینوکس سوکت‌های شبکه را به عنوان فایل مدیریت می‌کند، کدام دستور سوکت‌های UDP باز و پردازش‌های مربوطه را نمایش می‌دهد؟`,
+            optsEn: [`lsof -iUDP`, `wc -l`, `uniq -c`, `usermod -L`],
+            optsFa: [`دستور lsof -iUDP`, `دستور wc -l`, `دستور uniq -c`, `دستور usermod -L`],
+            answer: 0,
+            expEn: `lsof lists open files; filtering with -iUDP shows open UDP sockets and their owning processes.`,
+            expFa: `دستور lsof فایل‌های باز را فهرست می‌کند و گزینه -iUDP آن را به سوکت‌های UDP محدود می‌نماید.`
+          },
+          {
+            id: `py-q3`,
+            qEn: `How does Server-Side Request Forgery (SSRF) differ from Cross-Site Request Forgery (CSRF)?`,
+            qFa: `تفاوت اصلی حمله SSRF با CSRF چیست؟`,
+            optsEn: [`SSRF forces the server to issue unintended requests, whereas CSRF abuses an authenticated user's browser`, `SSRF only affects DNS servers`, `CSRF requires SSH keys`, `There is no difference`],
+            optsFa: [`در SSRF خود سرور وادار به ارسال درخواست می‌شود، اما در CSRF مرورگر کاربر احرازهویت‌شده سوءاستفاده می‌گردد`, `SSRF فقط سرورهای DNS را هدف می‌گیرد`, `CSRF به کلید SSH نیاز دارد`, `تفاوتی ندارند`],
+            answer: 0,
+            expEn: `CSRF leverages the victim browser's authenticated cookies; SSRF leverages the server's network position to reach internal or external endpoints.`,
+            expFa: `حمله CSRF به اعتماد کوکی در مرورگر کاربر متکی است، اما SSRF از موقعیت شبکه‌ای سرور سوءاستفاده می‌کند.`
+          },
+          {
+            id: `py-q4`,
+            qEn: `When testing for Blind Command Injection where no command output appears in the HTTP response, which technique confirms execution?`,
+            qFa: `در تست آسیب‌پذیری Blind Command Injection که خروجی دستور در پاسخ وب نمایش داده نمی‌شود، کدام روش اجرای دستور را تایید می‌کند؟`,
+            optsEn: [`Time-delay detection (e.g., measuring response latency after injecting a sleep command)`, `Checking CSS stylesheet colors`, `Changing browser zoom`, `Inspecting local umask`],
+            optsFa: [`تشخیص تاخیر زمانی (مانند تزریق دستور sleep و سنجش زمان پاسخ)`, `بررسی رنگ فایل CSS`, `تغییر بزرگنمایی مرورگر`, `بررسی umask محلی`],
+            answer: 0,
+            expEn: `Blind delay detection injects a timing command such as sleep and measures the delayed HTTP response with Curl or a proxy.`,
+            expFa: `با تزریق دستورات تاخیر مانند sleep و اندازه‌گیری زمان بازگشت پاسخ در curl یا پروکسی می‌توان اجرا را اثبات کرد.`
+          }
+        ]
+      },
+      {
+        id: `sec504`,
+        code: `COURSE 05 // DAYS 9–10`,
+        codeFa: `دوره ۰۵ // روزهای ۹ و ۱۰`,
+        examTag: `SANS SEC504 & Threat Intel`,
+        examTagFa: `دوره SANS SEC504 و تحلیل تهدید`,
+        titleEn: `SANS SEC504 Incident Handling & Threat Forensics`,
+        titleFa: `مدیریت رخداد SANS SEC504 و فارنزیک تهدیدها`,
+        summaryEn: `Execute NIST/SANS Incident Response, map Cyber Kill Chain & MITRE ATT&CK (T1078), defend against LLMNR/NTLM relay and Golden Tickets (krbtgt), investigate Volatility 3 process trees, and analyze regional threat TTPs.`,
+        summaryFa: `پیاده‌سازی چرخه پاسخ به رخداد، نگاشت Cyber Kill Chain و MITRE ATT&CK (T1078)، مقابله با مسموم‌سازی LLMNR و جعل بلیت Kerberos (krbtgt)، تحلیل حافظه Volatility 3، کشف پیوتینگ و تحلیل TTP تهدیدها.`,
+        modules: [
+          {
+            titleEn: `Cyber Kill Chain & Threat Actor Initial Access (Sophos / CSIS)`,
+            titleFa: `زنجیره کشتار سایبری و تکنیک‌های دسترسی اولیه تهدیدها`,
+            bodyEn: `The Cyber Kill Chain tracks intrusions across 7 stages: Reconnaissance, Weaponization, Delivery, Exploitation, Installation (deploying a persistent component on a host), Command & Control, and Actions on Objectives. Sophos CTU research on Iran-based threat actors highlights cost-effective repeatable intrusion: social engineering, exploiting exposed IT/OT vulnerabilities, and Valid Accounts (T1078.001 Default Accounts, T1078.003 Local Accounts) followed by rapid pivot to defacement or disruption.`,
+            bodyFa: `مدل Cyber Kill Chain مراحل نفوذ را از شناسایی تا اقدامات نهایی ردیابی می‌کند؛ استقرار یک جزء ماندگار (Persistent Component) روی میزبان مربوط به مرحله Installation است. طبق پژوهش Sophos CTU، گروه‌های مهاجم بر مهندسی اجتماعی، سوءاستفاده سریع از آسیب‌پذیری‌های عمومی و حساب‌های معتبر (T1078.001 پیش‌فرض و T1078.003 محلی) تکیه دارند.`,
+            calloutEn: `Defense Priority (Sophos CTU): Deploy phishing-resistant MFA, patch perimeter/OT exposure, and eliminate default/weak credentials.`,
+            calloutFa: `اولویت دفاعی: استقرار احراز هویت چندعاملی مقاوم در برابر فیشینگ، وصله سریع سیستم‌های در معرض اینترنت و حذف رمزهای پیش‌فرض.`
+          },
+          {
+            titleEn: `LLMNR Poisoning, SMB Relay & Kerberos Ticket Forgery`,
+            titleFa: `مسموم‌سازی LLMNR، رله NTLM و جعل بلیت Kerberos`,
+            bodyEn: `Disabling LLMNR reduces Name Resolution Poisoning risk, yet SMB and NTLM relay risks remain unless SMB signing/encryption and NTLM restrictions are enforced. After a Kerberos Golden Ticket forgery incident, changing DC admin passwords and disabling the attacker's account is NOT enough: you must reset the krbtgt account password (twice) to invalidate forged TGTs.`,
+            bodyFa: `غیرفعال‌سازی LLMNR خطر Name Resolution Poisoning را کاهش می‌دهد، اما ریسک‌های SMB و NTLM Relay همچنان پابرجا می‌مانند مگر اینکه امضا/رمزگذاری SMB نیز اعمال شود. پس از حمله جعل بلیت Kerberos، تنها تغییر رمز ادمین‌ها کافی نیست؛ برای باطل کردن TGTهای جعلی باید رمز حساب krbtgt بازنشانی شود.`,
+            calloutEn: `Incident Response Trap: Always reset krbtgt twice (waiting for AD replication) to purge Golden Ticket persistence.`,
+            calloutFa: `نکته حیاتی IR: برای از بین بردن Golden Ticket حتماً رمز حساب krbtgt را با فاصله تکرار (Replication) دو بار تغییر دهید.`
+          },
+          {
+            titleEn: `Pivoting, WMI Persistence & Port Proxying`,
+            titleFa: `پیوتینگ شبکه، ماندگاری WMI و پروکسی پورت`,
+            bodyEn: `When logs show access to an unreachable internal web server routed through a compromised host holding a Meterpreter session, the evidence matches Pivoting. Attackers also establish fileless persistence via WMI Permanent Event Subscriptions (mofcomp.exe) and forward internal ports using built-in Windows netsh.exe portproxy.`,
+            bodyFa: `وقتی دسترسی به یک وب‌سرور داخلی که از بیرون در دسترس نیست از طریق یک سیستم آلوده دارای نشست Meterpreter انجام شود، الگوی Pivoting رخ داده است. مهاجمان همچنین از اشتراک‌های دائمی WMI (ابزار mofcomp.exe) برای ماندگاری و از netsh.exe برای پروکسی پورت استفاده می‌کنند.`,
+            calloutEn: `Regional Digital Context (IGP / Article 19): Analysts and operators operate under overlapping international service sanctions and domestic filtering/legal constraints (Cyber Crime Law Art. 3 & 17 proportionality concerns under ICCPR Art. 19).`,
+            calloutFa: `زمینه زیست‌بوم دیجیتال: تحلیل‌گران و کاربران با محدودیت‌های دوگانه تحریم سرویس‌های بین‌المللی و فیلترینگ داخلی روبرو هستند.`
+          },
+          {
+            titleEn: `Volatility 3 Memory Forensics`,
+            titleFa: `جرم‌شناسی حافظه با Volatility 3`,
+            bodyEn: `Memory process trees reveal anomalies invisible to disk scans. In a Volatility 3 windows.pstree output, observing nc.exe (netcat) spawned as a child process of lsass.exe is an immediate highest-priority alert indicating Local Security Authority Subsystem Service compromise or unauthorized LSASS memory access.`,
+            bodyFa: `درخت پردازش‌های حافظه در Volatility 3 ناهنجاری‌هایی را آشکار می‌کند که روی دیسک پنهان هستند. مشاهده اجرای nc.exe به عنوان فرزند پردازش lsass.exe بالاترین اولویت بررسی را دارد و نشانه نفوذ به LSASS یا دسترسی غیرمجاز به حافظه اعتبارنامه‌هاست.`,
+            calloutEn: `Triage Rule: lsass.exe should never spawn interactive shells or network tools like nc.exe or cmd.exe.`,
+            calloutFa: `قاعده تریاژ: پردازش lsass.exe هرگز نباید ابزارهای شبکه مانند nc.exe یا شل دستوری ایجاد کند.`
+          }
+        ],
+        concepts: [
+          { id: `sec-c1`, term: `Cyber Kill Chain: Installation`, defEn: `Stage where an adversary deploys a persistent component (backdoor, WMI subscription) on the victim host.`, defFa: `مرحله‌ای از زنجیره کشتار که در آن یک جزء ماندگار روی سیستم هدف مستقر می‌شود.` },
+          { id: `sec-c2`, term: `MITRE T1078.001 & T1078.003`, defEn: `Valid Accounts: Default Accounts (.001) and Local Accounts (.003) frequently abused for initial access.`, defFa: `استفاده از حساب‌های معتبر پیش‌فرض (T1078.001) و حساب‌های محلی (T1078.003) برای دسترسی اولیه.` },
+          { id: `sec-c3`, term: `LLMNR Mitigation vs SMB/NTLM Risk`, defEn: `Disabling LLMNR reduces name resolution poisoning, while SMB signing/encryption is still needed to stop NTLM relay.`, defFa: `کاهش خطر Name Resolution Poisoning با بستن LLMNR، اما باقی ماندن ریسک‌های SMB و NTLM در صورت عدم تنظیم آن.` },
+          { id: `sec-c4`, term: `Kerberos krbtgt Reset`, defEn: `Mandatory remediation step after Golden Ticket forgery so existing forged TGTs are invalidated.`, defFa: `بازنشانی رمز حساب krbtgt به عنوان اقدام ضروری برای ابطال TGTهای جعلی پس از حمله Kerberos.` },
+          { id: `sec-c5`, term: `Pivoting via Meterpreter`, defEn: `Routing traffic through a compromised dual-homed host to reach an otherwise isolated internal web server.`, defFa: `عبور ترافیک از یک میزبان آلوده برای دسترسی به سرور داخلی غیرقابل دسترس از بیرون (Pivoting).` },
+          { id: `sec-c6`, term: `Volatility 3: lsass.exe -> nc.exe`, defEn: `Highest-priority memory forensic anomaly signaling LSASS compromise or unauthorized credential dumping.`, defFa: `اجرای nc.exe به عنوان فرزند lsass.exe در درخت پردازش Volatility 3 به نشانه نفوذ به LSASS.` },
+          { id: `sec-c7`, term: `WMI Persistence & netsh Portproxy`, defEn: `Permanent event consumers compiled via mofcomp.exe and port forwarding via netsh interface portproxy.`, defFa: `ماندگاری با WMI Permanent Event Subscription و فوروارد پورت با netsh.exe.` }
+        ],
+        labs: [
+          {
+            step: `01`,
+            titleEn: `Inspect Volatility 3 Process Tree for Anomalous Children`,
+            titleFa: `بررسی درخت پردازش‌ها در Volatility 3 برای کشف فرزندهای مشکوک`,
+            descEn: `Dump the memory process tree and audit unexpected child processes beneath lsass.exe or services.exe.`,
+            descFa: `استخراج درخت پردازش از فایل حافظه و بررسی پردازش‌های فرزند مشکوک.`,
+            code: `vol -f incident_mem.raw windows.pstree\nvol -f incident_mem.raw windows.netscan`
+          },
+          {
+            step: `02`,
+            titleEn: `Hunt WMI Event Persistence & netsh Port Proxies`,
+            titleFa: `شکار ماندگاری WMI و پروکسی پورت‌های netsh`,
+            descEn: `Audit WMI permanent event subscriptions and Windows portproxy forwarding rules.`,
+            descFa: `بازرسی اشتراک‌های WMI و قوانین portproxy در ویندوز.`,
+            code: `netsh interface portproxy show all\nGet-WmiObject -Namespace root\\subscription -Class __EventFilter\nGet-WmiObject -Namespace root\\subscription -Class CommandLineEventConsumer`
+          },
+          {
+            step: `03`,
+            titleEn: `Enforce Sophos CTU Initial Access Defenses`,
+            titleFa: `اقدامات سخت‌سازی در برابر دسترسی اولیه مهاجمان`,
+            descEn: `Harden identity against T1078.001/.003 and verify SMB signing & LLMNR mitigation.`,
+            descFa: `بستن آسیب‌پذیری‌های T1078 و تنظیم امضای دیجیتال SMB.`,
+            code: `# PowerShell: Verify SMB Server Signing requirement\nGet-SmbServerConfiguration | Select-Object RequireSecuritySignature, EnableSMB1Protocol\n# Remediation for Golden Ticket: reset krbtgt twice via AD Users & Computers or New-ADServiceAccount/KRBTGT script`
+          }
+        ],
+        sandboxType: `killchain`,
+        quiz: [
+          {
+            id: `sec-q1`,
+            qEn: `In Cyber Kill Chain incident analysis, evidence of deploying a persistent component on a host corresponds to which stage?`,
+            qFa: `در تحلیل یک رخداد بر اساس مدل Cyber Kill Chain، شواهد مربوط به استقرار یک Persistent Component روی میزبان با کدام مرحله مطابقت دارد؟`,
+            optsEn: [`Delivery`, `Actions on Objectives`, `Reconnaissance`, `Installation`],
+            optsFa: [`مرحله Delivery`, `مرحله Actions on Objectives`, `مرحله Reconnaissance`, `مرحله Installation`],
+            answer: 3,
+            expEn: `The Installation stage represents installing a persistent component (backdoor, WMI consumer, service) on the compromised host.`,
+            expFa: `استقرار جزء ماندگار (Persistent Component) روی سیستم قربانی دقیقاً مربوط به مرحله Installation است.`
+          },
+          {
+            id: `sec-q2`,
+            qEn: `Investigation shows an internal web server (unreachable directly from outside the network) was accessed via a compromised host holding a Meterpreter session. Which pattern matches this evidence?`,
+            qFa: `در بررسی یک رخداد مشخص شده است که دسترسی به Internal Web Server (غیرقابل دسترس از بیرون) از طریق یک میزبان آلوده دارای نشست Meterpreter انجام شده است. کدام الگو سازگارتر است؟`,
+            optsEn: [`Pivoting`, `Passive DNS Enumeration`, `Reflected XSS`, `DHCP Exhaustion`],
+            optsFa: [`الگوی Pivoting`, `جمع‌آوری غیرفعال DNS`, `حمله Reflected XSS`, `تخلیه DHCP`],
+            answer: 0,
+            expEn: `Routing attacks through a compromised internal host to reach otherwise isolated internal servers is the classic Pivoting pattern.`,
+            expFa: `استفاده از یک سیستم آلوده به عنوان پل دسترسی به سرورهای ایزوله داخلی، الگوی کلاسیک Pivoting است.`
+          },
+          {
+            id: `sec-q3`,
+            qEn: `Disabling LLMNR alone without changing SMB/NTLM settings achieves which security outcome?`,
+            qFa: `غیرفعال‌سازی LLMNR به تنهایی بدون تغییر تنظیمات SMB و NTLM چه نتیجه‌ای دارد؟`,
+            optsEn: [`Requires SMB encryption without changing session policy`, `Eliminates NTLM Relay risk completely`, `Reduces Name Resolution Poisoning risk while SMB and NTLM risks remain`, `Disables NTLM authentication entirely`],
+            optsFa: [`الزام SMB Encryption بدون تغییر Session Policy`, `حذف کامل خطر NTLM Relay`, `کاهش خطر Name Resolution Poisoning؛ باقیماندن ریسک‌های SMB و NTLM`, `غیرفعال‌شدن کامل NTLM Authentication`],
+            answer: 2,
+            expEn: `Turning off LLMNR mitigates name resolution poisoning, but SMB signing and NTLM relay protections are still required to address SMB/NTLM risks.`,
+            expFa: `بستن LLMNR خطر Name Resolution Poisoning را کاهش می‌دهد، اما ریسک‌های مرتبط با SMB و NTLM همچنان باقی می‌مانند.`
+          },
+          {
+            id: `sec-q4`,
+            qEn: `A Volatility 3 memory process tree reveals nc.exe running as a child process of lsass.exe. Which finding requires highest-priority investigation?`,
+            qFa: `درخت پردازش حافظه Volatility 3 اجرای nc.exe را به عنوان فرزند lsass.exe نشان می‌دهد. کدام یافته بالاترین اولویت بررسی را دارد؟`,
+            optsEn: [`Execution of nc.exe as a child process of lsass.exe (indicating LSASS compromise)`, `Normal Windows Update background check`, `Standard DNS client cache lookup`, `Scheduled disk defragmentation`],
+            optsFa: [`اجرای nc.exe به عنوان فرزند lsass.exe (نشانه نفوذ به LSASS یا دسترسی غیرمجاز به حافظه)`, `بررسی عادی بروزرسانی ویندوز`, `پرس‌وجوی عادی کش DNS`, `یکپارچه‌سازی زمان‌بندی‌شده دیسک`],
+            answer: 0,
+            expEn: `lsass.exe handles sensitive authentication memory and should never spawn nc.exe; this indicates severe compromise.`,
+            expFa: `پردازش lsass.exe مسئول احراز هویت و اعتبارنامه‌هاست و ایجاد پردازش nc.exe توسط آن نشانه خطر قطعی نفوذ است.`
+          },
+          {
+            id: `sec-q5`,
+            qEn: `Domain controller admin passwords were changed and the attacker's account was disabled after a Kerberos Ticket Forgery incident, yet forged TGTs remain valid. What step was missed?`,
+            qFa: `پس از یک رخداد جعل بلیت Kerberos، رمز مدیران DC تغییر یافته و حساب مهاجم غیرفعال شده، اما TGTهای جعلی هنوز معتبرند. کدام اقدام فراموش شده است؟`,
+            optsEn: [`Restarting the DHCP service`, `Resetting the krbtgt account password`, `Enabling LLMNR on workstations`, `Clearing local browser history`],
+            optsFa: [`راه‌اندازی مجدد سرویس DHCP`, `بازنشانی رمز حساب krbtgt`, `فعال‌سازی LLMNR`, `پاک کردن تاریخچه مرورگر`],
+            answer: 1,
+            expEn: `Forged Golden Tickets are signed with the krbtgt hash; resetting the krbtgt password twice invalidates all previously forged TGTs.`,
+            expFa: `بلیت‌های جعلی TGT با هش حساب krbtgt امضا می‌شوند؛ بنابراین بازنشانی دو مرحله‌ای رمز krbtgt برای ابطال آن‌ها ضروری است.`
+          }
+        ]
+      }
+    ];
+
+    /* Application State (persisted via window.notebookAppApi) */
+    let appState = {
+      lang: `en`,
+      viewMode: `overview`,
+      activeCourseId: `net`,
+      sectionFilter: `all`,
+      masteredConcepts: {},
+      quizAnswers: {},
+      searchQuery: ``,
+      courseFilter: `all`
+    };
+
+    let masteryChartInstance = null;
+
+    function getCourseById(id) {
+      return COURSES.find(c => c.id === id) || COURSES[0];
+    }
+
+    function t(key) {
+      const dict = UI_STRINGS[appState.lang] || UI_STRINGS.en;
+      return dict[key] || UI_STRINGS.en[key] || key;
+    }
+
+    function isFa() {
+      return appState.lang === `fa`;
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.error(`State save failed:`, err);
+      }
+    }
+
+    function computeMetrics() {
+      let totalConcepts = 0;
+      let doneConcepts = 0;
+      let totalQuizzes = 0;
+      let answeredQuizzes = 0;
+      let correctQuizzes = 0;
+
+      COURSES.forEach(c => {
+        totalConcepts += c.concepts.length;
+        c.concepts.forEach(con => {
+          if (appState.masteredConcepts[con.id]) doneConcepts++;
+        });
+        totalQuizzes += c.quiz.length;
+        c.quiz.forEach(q => {
+          if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+            answeredQuizzes++;
+            if (appState.quizAnswers[q.id] === q.answer) correctQuizzes++;
+          }
+        });
+      });
+
+      const accuracy = answeredQuizzes > 0 ? Math.round((correctQuizzes / answeredQuizzes) * 100) : 0;
+      return { totalConcepts, doneConcepts, totalQuizzes, answeredQuizzes, correctQuizzes, accuracy };
+    }
+
+    function getCourseProgress(course) {
+      const total = course.concepts.length + course.quiz.length;
+      let done = 0;
+      let conceptsDone = 0;
+      let quizCorrect = 0;
+      course.concepts.forEach(con => {
+        if (appState.masteredConcepts[con.id]) {
+          done++;
+          conceptsDone++;
+        }
+      });
+      course.quiz.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.answer) {
+          done++;
+          quizCorrect++;
+        }
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { total, done, conceptsDone, quizCorrect, pct };
+    }
+
+    function applyLanguageChrome() {
+      const htmlEl = document.documentElement;
+      if (htmlEl) {
+        htmlEl.lang = isFa() ? `fa` : `en`;
+        htmlEl.dir = isFa() ? `rtl` : `ltr`;
+      }
+
+      const btnEn = document.getElementById(`btn-lang-en`);
+      const btnFa = document.getElementById(`btn-lang-fa`);
+      if (btnEn) btnEn.classList.toggle(`is-active`, !isFa());
+      if (btnFa) btnFa.classList.toggle(`is-active`, isFa());
+
+      const setHtml = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      };
+      const setText = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText(`ui-eyebrow`, t(`eyebrow`));
+      setHtml(`ui-title`, t(`titleHtml`));
+      setText(`ui-subtitle`, t(`subtitle`));
+      setText(`lbl-mode-overview`, t(`modeOverview`));
+      setText(`lbl-mode-course`, t(`modeCourse`));
+      setText(`lbl-deploy-btn`, t(`deployBtn`));
+
+      setText(`kpi-lbl-tracks`, t(`kpiTracks`));
+      setText(`kpi-help-tracks`, t(`kpiTracksHelp`));
+      setText(`kpi-lbl-concepts`, t(`kpiConcepts`));
+      setText(`kpi-help-concepts`, t(`kpiConceptsHelp`));
+      setText(`kpi-lbl-quiz`, t(`kpiQuiz`));
+      setText(`kpi-lbl-active`, t(`kpiActive`));
+
+      setText(`lbl-search`, t(`lblSearch`));
+      setText(`lbl-filter-course`, t(`lblFilterCourse`));
+      setText(`btn-clear-search`, t(`clearFilter`));
+      setHtml(`ov-courses-heading`, t(`ovCoursesHeading`));
+      setText(`ov-courses-meta`, t(`ovCoursesMeta`));
+      setText(`chart-title`, t(`chartTitle`));
+      setText(`chart-unit`, t(`chartUnit`));
+      setText(`chart-note`, t(`chartNote`));
+      setHtml(`ov-roadmap-heading`, t(`ovRoadmapHeading`));
+      setText(`ov-roadmap-meta`, t(`ovRoadmapMeta`));
+      setText(`th-day`, t(`thDay`));
+      setText(`th-track`, t(`thTrack`));
+      setText(`th-focus`, t(`thFocus`));
+      setText(`th-tools`, t(`thTools`));
+
+      setText(`rail-heading`, t(`railHeading`));
+      setText(`btn-back-overview`, t(`backOverview`));
+      setText(`tab-all`, t(`tabAll`));
+      setText(`tab-concepts`, t(`tabConcepts`));
+      setText(`tab-list`, t(`tabList`));
+      setText(`tab-lab`, t(`tabLab`));
+      setText(`tab-quiz`, t(`tabQuiz`));
+
+      setText(`hdr-sec-concepts`, t(`hdrSecConcepts`));
+      setText(`lbl-sec-concepts`, t(`lblSecConcepts`));
+      setText(`hdr-sec-list`, t(`hdrSecList`));
+      setText(`lbl-sec-list`, t(`lblSecList`));
+      setText(`hdr-sec-lab`, t(`hdrSecLab`));
+      setText(`lbl-sec-lab`, t(`lblSecLab`));
+      setText(`hdr-sec-quiz`, t(`hdrSecQuiz`));
+      setText(`btn-reset-course-quiz`, t(`btnRetryQuiz`));
+
+      setHtml(`deploy-modal-title`, t(`deployTitle`));
+      setHtml(`deploy-intro`, t(`deployIntro`));
+      setText(`data-mgmt-title`, t(`dataMgmtTitle`));
+      setText(`btn-export-progress`, t(`exportBtn`));
+      const resetAllBtn = document.getElementById(`btn-reset-all`);
+      if (resetAllBtn && resetAllBtn.dataset.armed !== `true`) {
+        resetAllBtn.textContent = t(`resetBtn`);
+      }
+      setText(`btn-close-modal`, t(`closeBtn`));
+      setHtml(`footer-sources`, t(`footerSources`));
+      setText(`footer-host-note`, t(`footerHost`));
+
+      /* Populate filter dropdown options */
+      const selectEl = document.getElementById(`course-filter`);
+      if (selectEl) {
+        const prev = appState.courseFilter;
+        selectEl.innerHTML = `<option value="all">${t(`allCoursesOption`)}</option>` +
+          COURSES.map(c => `<option value="${c.id}">${isFa() ? c.titleFa : c.titleEn}</option>`).join(``);
+        selectEl.value = prev;
+      }
+    }
+
+    function renderKpis() {
+      const m = computeMetrics();
+      const activeCourse = getCourseById(appState.activeCourseId);
+      const activeIndex = COURSES.findIndex(c => c.id === activeCourse.id) + 1;
+
+      const elConcepts = document.getElementById(`kpi-val-concepts`);
+      if (elConcepts) elConcepts.textContent = `${m.doneConcepts} / ${m.totalConcepts}`;
+
+      const elQuiz = document.getElementById(`kpi-val-quiz`);
+      if (elQuiz) elQuiz.textContent = `${m.accuracy}%`;
+
+      const elQuizHelp = document.getElementById(`kpi-help-quiz`);
+      if (elQuizHelp) {
+        elQuizHelp.textContent = isFa()
+          ? `${m.answeredQuizzes} از ${m.totalQuizzes} سوال پاسخ داده شده (${m.correctQuizzes} صحیح)`
+          : `${m.answeredQuizzes} of ${m.totalQuizzes} exam items answered (${m.correctQuizzes} correct)`;
+      }
+
+      const elActiveVal = document.getElementById(`kpi-val-active`);
+      if (elActiveVal) elActiveVal.textContent = `0${activeIndex}`;
+
+      const elActiveHelp = document.getElementById(`kpi-help-active`);
+      if (elActiveHelp) elActiveHelp.textContent = isFa() ? activeCourse.titleFa : activeCourse.titleEn;
+    }
+
+    function renderOverview() {
+      const cardsEl = document.getElementById(`overview-course-cards`);
+      if (cardsEl) {
+        cardsEl.innerHTML = COURSES.map(c => {
+          const prog = getCourseProgress(c);
+          const isSelected = c.id === appState.activeCourseId;
+          return `
+            <article class="course-card ${isSelected ? `is-selected` : ``}">
+              <div>
+                <div class="course-card-header">
+                  <span class="label">${isFa() ? c.codeFa : c.code}</span>
+                  <span class="tag ${prog.pct === 100 ? `tag-positive` : ``}">${prog.pct}%</span>
+                </div>
+                <h3 class="subhead" style="margin-top:var(--space-sm);">${isFa() ? c.titleFa : c.titleEn}</h3>
+                <p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">${isFa() ? c.summaryFa : c.summaryEn}</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+                <div class="progress-track" aria-label="Course progress">
+                  <div class="progress-fill" style="width:${prog.pct}%;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--on-surface-variant);">
+                  <span>${t(`conceptsLabel`)}: ${prog.conceptsDone}/${c.concepts.length}</span>
+                  <span>${t(`quizLabel`)}: ${prog.quizCorrect}/${c.quiz.length}</span>
+                  <span>${t(`labLabel`)}: ${c.labs.length}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary" onclick="openCourse('${c.id}', 'all')">${t(`openCourse`)}</button>
+                  <button type="button" class="btn btn-outline" onclick="openCourse('${c.id}', 'lab')">${t(`labLabel`)}</button>
+                  <button type="button" class="btn btn-outline" onclick="openCourse('${c.id}', 'quiz')">${t(`quizLabel`)}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      const tbody = document.getElementById(`roadmap-table-body`);
+      if (tbody) {
+        tbody.innerHTML = ROADMAP_DAYS.map(row => {
+          const course = getCourseById(row.courseId);
+          return `
+            <tr class="is-clickable" onclick="openCourse('${row.courseId}', 'all')">
+              <td><strong style="font-family:var(--font-label);white-space:nowrap;">${isFa() ? row.dayFa : row.day}</strong></td>
+              <td><span class="tag">${isFa() ? course.titleFa : course.titleEn}</span></td>
+              <td>${isFa() ? row.focusFa : row.focusEn}</td>
+              <td><code style="font-size:0.8125rem;">${row.tools}</code></td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      renderSearchResults();
+      renderMasteryChart();
+    }
+
+    function renderMasteryChart() {
+      const canvas = document.getElementById(`mastery-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = COURSES.map(c => isFa() ? c.titleFa.split(` `).slice(0, 3).join(` `) : c.id.toUpperCase());
+      const doneData = COURSES.map(c => getCourseProgress(c).pct);
+      const remData = doneData.map(v => Math.max(0, 100 - v));
+
+      const styles = getComputedStyle(document.documentElement);
+      const primaryColor = styles.getPropertyValue(`--data-1`).trim() || `#0f62fe`;
+      const contextColor = styles.getPropertyValue(`--surface-container-high`).trim() || `#e0e0e0`;
+      const inkVariant = styles.getPropertyValue(`--on-surface-variant`).trim() || `#525252`;
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim() || `#e0e0e0`;
+
+      if (masteryChartInstance) {
+        masteryChartInstance.destroy();
+      }
+
+      masteryChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: isFa() ? `تکمیل‌شده (%)` : `Completed (%)`,
+              data: doneData,
+              backgroundColor: primaryColor,
+              borderRadius: 0,
+              barThickness: 22
+            },
+            {
+              label: isFa() ? `باقیمانده (%)` : `Remaining (%)`,
+              data: remData,
+              backgroundColor: contextColor,
+              borderRadius: 0,
+              barThickness: 22
+            }
+          ]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              min: 0,
+              max: 100,
+              grid: { color: gridColor },
+              ticks: { color: inkVariant, font: { family: `'IBM Plex Mono', monospace`, size: 11 } }
+            },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: inkVariant, font: { family: `'IBM Plex Mono', 'Noto Sans Arabic', sans-serif`, size: 12 } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: { boxWidth: 12, boxHeight: 12, color: inkVariant }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSearchResults() {
+      const sec = document.getElementById(`search-results-section`);
+      const container = document.getElementById(`search-results-container`);
+      const countEl = document.getElementById(`search-results-count`);
+      if (!sec || !container || !countEl) return;
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const cf = appState.courseFilter;
+
+      if (!q && cf === `all`) {
+        sec.classList.add(`hidden`);
+        return;
+      }
+      sec.classList.remove(`hidden`);
+
+      const matches = [];
+      COURSES.forEach(c => {
+        if (cf !== `all` && c.id !== cf) return;
+        c.concepts.forEach(con => {
+          const hay = `${con.term} ${con.defEn} ${con.defFa} ${c.titleEn} ${c.titleFa}`.toLowerCase();
+          if (!q || hay.includes(q)) {
+            matches.push({
+              courseId: c.id,
+              courseName: isFa() ? c.titleFa : c.titleEn,
+              type: t(`conceptsLabel`),
+              title: con.term,
+              body: isFa() ? con.defFa : con.defEn,
+              section: `list`
+            });
+          }
+        });
+        c.labs.forEach(lab => {
+          const hay = `${lab.titleEn} ${lab.titleFa} ${lab.code} ${lab.descEn} ${lab.descFa}`.toLowerCase();
+          if (!q || hay.includes(q)) {
+            matches.push({
+              courseId: c.id,
+              courseName: isFa() ? c.titleFa : c.titleEn,
+              type: t(`labLabel`),
+              title: isFa() ? lab.titleFa : lab.titleEn,
+              body: lab.code.split(`\n`)[0],
+              section: `lab`
+            });
+          }
+        });
+      });
+
+      countEl.textContent = `${matches.length} ${isFa() ? `مورد` : `MATCHES`}`;
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 class="subhead">${t(`emptySearchTitle`)}</h3>
+            <p style="margin:0;color:var(--on-surface-variant);">${t(`emptySearchBody`)}</p>
+            <button type="button" class="btn btn-primary" onclick="clearSearchFilters()">${t(`clearFilter`)}</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>${t(`thTrack`)}</th>
+                <th>${isFa() ? `نوع` : `Type`}</th>
+                <th>${isFa() ? `عنوان` : `Item`}</th>
+                <th>${isFa() ? `توضیح / دستور` : `Summary / Command`}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matches.slice(0, 24).map(m => `
+                <tr class="is-clickable" onclick="openCourse('${m.courseId}', '${m.section}')">
+                  <td><span class="tag">${m.courseName}</span></td>
+                  <td><span class="tag tag-neutral">${m.type}</span></td>
+                  <td><strong><bdi dir="ltr">${escapeHtml(m.title)}</bdi></strong></td>
+                  <td><code>${escapeHtml(m.body)}</code></td>
+                </tr>
+              `).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCourseWorkspace() {
+      const course = getCourseById(appState.activeCourseId);
+
+      /* Left Rail */
+      const rail = document.getElementById(`course-rail`);
+      if (rail) {
+        rail.innerHTML = COURSES.map((c, idx) => {
+          const prog = getCourseProgress(c);
+          const active = c.id === course.id;
+          return `
+            <button type="button" class="side-nav-item ${active ? `is-active` : ``}" onclick="openCourse('${c.id}', '${appState.sectionFilter}')">
+              <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+                <span class="label">0${idx + 1}</span>
+                <span class="tag ${prog.pct === 100 ? `tag-positive` : `tag-neutral`}">${prog.pct}%</span>
+              </div>
+              <span>${isFa() ? c.titleFa : c.titleEn}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      /* Active Header */
+      const codeEl = document.getElementById(`active-course-code`);
+      if (codeEl) codeEl.textContent = isFa() ? course.codeFa : course.code;
+
+      const titleEl = document.getElementById(`active-course-title`);
+      if (titleEl) titleEl.textContent = isFa() ? course.titleFa : course.titleEn;
+
+      const tagEl = document.getElementById(`active-course-exam-tag`);
+      if (tagEl) tagEl.textContent = isFa() ? course.examTagFa : course.examTag;
+
+      const sumEl = document.getElementById(`active-course-summary`);
+      if (sumEl) sumEl.textContent = isFa() ? course.summaryFa : course.summaryEn;
+
+      /* Section visibility */
+      const sf = appState.sectionFilter;
+      const mapTab = { all: `tab-all`, concepts: `tab-concepts`, list: `tab-list`, lab: `tab-lab`, quiz: `tab-quiz` };
+      Object.keys(mapTab).forEach(k => {
+        const b = document.getElementById(mapTab[k]);
+        if (b) b.classList.toggle(`is-active`, sf === k);
+      });
+
+      const toggleSec = (id, show) => {
+        const s = document.getElementById(id);
+        if (s) s.classList.toggle(`hidden`, !show);
+      };
+      toggleSec(`sec-concepts`, sf === `all` || sf === `concepts`);
+      toggleSec(`sec-list`, sf === `all` || sf === `list`);
+      toggleSec(`sec-lab`, sf === `all` || sf === `lab`);
+      toggleSec(`sec-quiz`, sf === `all` || sf === `quiz`);
+
+      /* 1. Conceptual Course */
+      const modContainer = document.getElementById(`course-modules-container`);
+      if (modContainer) {
+        modContainer.innerHTML = course.modules.map((m, idx) => `
+          <article class="module-block">
+            <span class="label">${isFa() ? `بخش ۰${idx + 1}` : `MODULE 0${idx + 1}`}</span>
+            <h4 class="subhead">${isFa() ? m.titleFa : m.titleEn}</h4>
+            <p style="margin:0;color:var(--on-surface);font-size:0.9375rem;">${isFa() ? m.bodyFa : m.bodyEn}</p>
+            <div class="callout-strip" style="background:var(--background);margin-top:auto;">
+              <i data-lucide="zap" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;color:var(--primary);"></i>
+              <span>${isFa() ? m.calloutFa : m.calloutEn}</span>
+            </div>
+          </article>
+        `).join(``);
+      }
+
+      /* 2. Main Concept Checklist */
+      const listContainer = document.getElementById(`course-checklist-container`);
+      if (listContainer) {
+        listContainer.innerHTML = course.concepts.map(con => {
+          const checked = Boolean(appState.masteredConcepts[con.id]);
+          return `
+            <div class="concept-row">
+              <input type="checkbox" class="concept-check" id="chk-${con.id}" ${checked ? `checked` : ``} onchange="toggleConcept('${con.id}', this.checked)" aria-label="${escapeHtml(con.term)}">
+              <div>
+                <label for="chk-${con.id}" style="font-weight:600;cursor:pointer;display:block;margin-bottom:var(--space-xs);">
+                  <bdi dir="ltr">${escapeHtml(con.term)}</bdi>
+                </label>
+                <p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">${isFa() ? con.defFa : con.defEn}</p>
+              </div>
+              <span class="tag ${checked ? `tag-positive` : `tag-neutral`}">${checked ? t(`masteredTag`) : t(`pendingTag`)}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      /* 3. Hands-On Guide & Interactive Sandbox */
+      const labContainer = document.getElementById(`course-lab-container`);
+      if (labContainer) {
+        labContainer.innerHTML = course.labs.map(lab => `
+          <article class="lab-step">
+            <div class="lab-step-header">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);">
+                <span class="step-badge">${isFa() ? `گام` : `STEP`} ${lab.step}</span>
+                <h4 class="subhead" style="margin:0;">${isFa() ? lab.titleFa : lab.titleEn}</h4>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyText(decodeURIComponent('${encodeURIComponent(lab.code)}'), this)">${t(`copy`)}</button>
+            </div>
+            <p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">${isFa() ? lab.descFa : lab.descEn}</p>
+            <div class="code-wrap"><pre><code>${escapeHtml(lab.code)}</code></pre></div>
+          </article>
+        `).join(``);
+      }
+
+      renderInteractiveSandbox(course.sandboxType);
+
+      /* 4. Quiz */
+      const quizContainer = document.getElementById(`course-quiz-container`);
+      const quizScoreLbl = document.getElementById(`course-quiz-score-label`);
+      let correctCount = 0;
+      let answeredCount = 0;
+      course.quiz.forEach(q => {
+        if (Object.prototype.hasOwnProperty.call(appState.quizAnswers, q.id)) {
+          answeredCount++;
+          if (appState.quizAnswers[q.id] === q.answer) correctCount++;
+        }
+      });
+      if (quizScoreLbl) {
+        quizScoreLbl.textContent = `${isFa() ? `امتیاز` : `SCORE`}: ${correctCount} / ${course.quiz.length}`;
+      }
+
+      if (quizContainer) {
+        quizContainer.innerHTML = course.quiz.map((q, idx) => {
+          const userAns = appState.quizAnswers[q.id];
+          const isAnswered = userAns !== undefined;
+          const isCorrect = isAnswered && userAns === q.answer;
+          const opts = isFa() ? q.optsFa : q.optsEn;
+          const letters = [`A`, `B`, `C`, `D`];
+
+          return `
+            <article class="quiz-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                <span class="label">${isFa() ? `پرسش ۰${idx + 1}` : `QUESTION 0${idx + 1}`}</span>
+                ${isAnswered ? `<span class="tag ${isCorrect ? `tag-positive` : `tag-warning`}">${isCorrect ? t(`correctTag`) : t(`wrongTag`)}</span>` : ``}
+              </div>
+              <p style="margin:0;font-weight:600;">${isFa() ? q.qFa : q.qEn}</p>
+              <div class="quiz-options">
+                ${opts.map((optText, oIdx) => {
+                  let cls = `quiz-opt`;
+                  if (isAnswered) {
+                    if (oIdx === q.answer) cls += ` is-correct`;
+                    else if (oIdx === userAns) cls += ` is-wrong`;
+                  }
+                  return `
+                    <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">
+                      <strong style="font-family:var(--font-label);">${letters[oIdx]}.</strong>
+                      <span>${escapeHtml(optText)}</span>
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+              ${isAnswered ? `
+                <div class="callout-strip ${isCorrect ? `is-positive` : `is-error`}" style="background:var(--background);">
+                  <span>${isFa() ? q.expFa : q.expEn}</span>
+                </div>
+              ` : ``}
+            </article>
+          `;
+        }).join(``);
+      }
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderInteractiveSandbox(type) {
+      const el = document.getElementById(`course-sandbox-container`);
+      if (!el) return;
+
+      if (type === `chmod`) {
+        el.innerHTML = `
+          <div class="sandbox-panel">
+            <div>
+              <span class="label">${isFa() ? `آزمایشگاه تعاملی` : `INTERACTIVE SANDBOX`}</span>
+              <h4 class="subhead" style="margin:var(--space-xs) 0 0 0;">${isFa() ? `محاسبه‌گر مجوزهای عددی و نمادین (chmod & umask)` : `Linux Permission & Octal Mode Calculator (chmod)`}</h4>
+            </div>
+            <div class="perm-grid">
+              ${[`Owner (u)`, `Group (g)`, `Other (o)`].map((grp, gIdx) => `
+                <div class="perm-col">
+                  <span class="label">${grp}</span>
+                  <label><input type="checkbox" id="perm-${gIdx}-r" checked onchange="updateChmodSandbox()"> Read (r = 4)</label>
+                  <label><input type="checkbox" id="perm-${gIdx}-w" ${gIdx === 0 ? `checked` : ``} onchange="updateChmodSandbox()"> Write (w = 2)</label>
+                  <label><input type="checkbox" id="perm-${gIdx}-x" ${gIdx !== 2 ? `checked` : ``} onchange="updateChmodSandbox()"> Execute (x = 1)</label>
+                </div>
+              `).join(``)}
+            </div>
+            <div class="callout-strip is-positive" style="background:var(--background);">
+              <div>
+                <strong>${isFa() ? `خروجی دستور:` : `Command Output:`}</strong>
+                <code id="chmod-result" style="margin-inline-start:var(--space-sm);">chmod 0751 target_file  (-rwxr-x--x)</code>
+              </div>
+            </div>
+          </div>
+        `;
+        updateChmodSandbox();
+      } else if (type === `ports`) {
+        el.innerHTML = `
+          <div class="sandbox-panel">
+            <div>
+              <span class="label">${isFa() ? `آزمایشگاه تعاملی` : `INTERACTIVE SANDBOX`}</span>
+              <h4 class="subhead" style="margin:var(--space-xs) 0 0 0;">${isFa() ? `مرجع سریع پورت‌ها و دستورات تشخیصی (/etc/services)` : `Protocol & Port Reference Lookup (/etc/services)`}</h4>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="port-lookup-select">${isFa() ? `انتخاب پروتکل برای مشاهده دستور تست:` : `Select protocol / layer to generate diagnostic command:`}</label>
+              <select id="port-lookup-select" class="field-select" onchange="updatePortSandbox(this.value)">
+                <option value="22/tcp (SSH) — ss -tlp | grep :22">TCP 22 — OpenSSH Remote Access</option>
+                <option value="53/udp+tcp (DNS) — dig @127.0.0.1 example.com">UDP/TCP 53 — DNS Resolution</option>
+                <option value="67/68/udp (DHCP) — DORA Lease Assignment">UDP 67/68 — DHCP DORA</option>
+                <option value="88/tcp+udp (Kerberos) — KDC TGT Exchange">TCP/UDP 88 — Kerberos Authentication</option>
+                <option value="445/tcp (SMB) — Check SMB Signing / NTLM Relay">TCP 445 — SMB File Sharing</option>
+              </select>
+            </div>
+            <div class="callout-strip" style="background:var(--background);">
+              <code id="port-sandbox-out">22/tcp (SSH) — ss -tlp | grep :22</code>
+            </div>
+          </div>
+        `;
+      } else if (type === `lsdou`) {
+        el.innerHTML = `
+          <div class="sandbox-panel">
+            <div>
+              <span class="label">${isFa() ? `آزمایشگاه تعاملی` : `INTERACTIVE SANDBOX`}</span>
+              <h4 class="subhead" style="margin:var(--space-xs) 0 0 0;">${isFa() ? `شبیه‌ساز تقدم سیاست‌های گروهی (LSDOU)` : `GPO Evaluation Precedence Simulator (LSDOU)`}</h4>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="lsdou-select">${isFa() ? `سناریوی تداخل سیاست را انتخاب کنید:` : `Select GPO conflict scenario:`}</label>
+              <select id="lsdou-select" class="field-select" onchange="updateLsdouSandbox(this.value)">
+                <option value="ou">${isFa() ? `Domain: مجاز | OU: مسدود (قانون نهایی؟)` : `Domain Policy: Allow USB | OU Policy: Deny USB`}</option>
+                <option value="domain">${isFa() ? `Site: رمز ۸ کاراکتری | Domain: رمز ۱۴ کاراکتری` : `Site Policy: 8-char Password | Domain Policy: 14-char Password`}</option>
+                <option value="local">${isFa() ? `Local: فایروال خاموش | Site: فایروال روشن` : `Local Policy: Firewall Off | Site Policy: Firewall On`}</option>
+              </select>
+            </div>
+            <div class="callout-strip is-positive" style="background:var(--background);" id="lsdou-out"></div>
+          </div>
+        `;
+        updateLsdouSandbox(`ou`);
+      } else if (type === `regex`) {
+        el.innerHTML = `
+          <div class="sandbox-panel">
+            <div>
+              <span class="label">${isFa() ? `آزمایشگاه تعاملی` : `INTERACTIVE SANDBOX`}</span>
+              <h4 class="subhead" style="margin:var(--space-xs) 0 0 0;">${isFa() ? `آزمایشگر استخراج IP از لاگ با Regex` : `Live Log Regex Extractor`}</h4>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regex-log-input">${isFa() ? `متن نمونه لاگ را ویرایش کنید:` : `Edit sample syslog line:`}</label>
+              <input type="text" id="regex-log-input" class="field-input" value="Jan 30 09:14:22 sshd[4412]: Failed password for invalid user admin from 198.51.100.24 port 55210 ssh2" oninput="updateRegexSandbox(this.value)">
+            </div>
+            <div class="callout-strip" style="background:var(--background);" id="regex-sandbox-out"></div>
+          </div>
+        `;
+        const inp = document.getElementById(`regex-log-input`);
+        if (inp) updateRegexSandbox(inp.value);
+      } else if (type === `killchain`) {
+        el.innerHTML = `
+          <div class="sandbox-panel">
+            <div>
+              <span class="label">${isFa() ? `آزمایشگاه تعاملی` : `INTERACTIVE SANDBOX`}</span>
+              <h4 class="subhead" style="margin:var(--space-xs) 0 0 0;">${isFa() ? `نگاشت شواهد به مراحل زنجیره کشتار و MITRE` : `Kill Chain & MITRE ATT&CK Evidence Mapper`}</h4>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="kc-select">${isFa() ? `شاهد فارنزیک را انتخاب کنید:` : `Select forensic artifact:`}</label>
+              <select id="kc-select" class="field-select" onchange="updateKillChainSandbox(this.value)">
+                <option value="install">${isFa() ? `استقرار جزء ماندگار / اشتراک WMI (mofcomp.exe)` : `Persistent component / WMI subscription (mofcomp.exe)`}</option>
+                <option value="t1078">${isFa() ? `ورود با حساب پیش‌فرض یا محلی روی سیستم در معرض اینترنت` : `Login via exposed Default/Local Account`}</option>
+                <option value="lsass">${isFa() ? `اجرای nc.exe به عنوان فرزند lsass.exe در Volatility 3` : `Volatility 3: nc.exe spawned under lsass.exe`}</option>
+                <option value="pivot">${isFa() ? `دسترسی Meterpreter از میزبان آلوده به وب‌سرور ایزوله داخلی` : `Meterpreter session reaching isolated internal web server`}</option>
+              </select>
+            </div>
+            <div class="callout-strip is-error" style="background:var(--background);" id="kc-out"></div>
+          </div>
+        `;
+        updateKillChainSandbox(`install`);
+      }
+    }
+
+    /* Hoisted Interactive Event Handlers */
+    function updateChmodSandbox() {
+      let octals = [];
+      let sym = ``;
+      for (let i = 0; i < 3; i++) {
+        const r = document.getElementById(`perm-${i}-r`)?.checked ? 4 : 0;
+        const w = document.getElementById(`perm-${i}-w`)?.checked ? 2 : 0;
+        const x = document.getElementById(`perm-${i}-x`)?.checked ? 1 : 0;
+        octals.push(r + w + x);
+        sym += (r ? `r` : `-`) + (w ? `w` : `-`) + (x ? `x` : `-`);
+      }
+      const out = document.getElementById(`chmod-result`);
+      if (out) out.textContent = `chmod 0${octals.join(``)} target_file  (-${sym})`;
+    }
+
+    function updatePortSandbox(val) {
+      const out = document.getElementById(`port-sandbox-out`);
+      if (out) out.textContent = val;
+    }
+
+    function updateLsdouSandbox(val) {
+      const out = document.getElementById(`lsdou-out`);
+      if (!out) return;
+      const map = {
+        ou: isFa()
+          ? `نتیجه نهایی: مسدود (OU پس از Domain پردازش می‌شود و تنظیمات متناقض قبلی را بازنویسی می‌کند).`
+          : `Effective Policy: Deny USB — OU evaluates after Domain in LSDOU order and overrides earlier conflicting settings.`,
+        domain: isFa()
+          ? `نتیجه نهایی: ۱۴ کاراکتر (Domain پس از Site اعمال می‌شود).`
+          : `Effective Policy: 14-char Password — Domain evaluates after Site in LSDOU sequence.`,
+        local: isFa()
+          ? `نتیجه نهایی: فایروال روشن (Site پس از Local پردازش می‌شود).`
+          : `Effective Policy: Firewall On — Site evaluates after Local policy.`
+      };
+      out.textContent = map[val] || ``;
+    }
+
+    function updateRegexSandbox(txt) {
+      const out = document.getElementById(`regex-sandbox-out`);
+      if (!out) return;
+      const ips = txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || [];
+      out.innerHTML = ips.length
+        ? `<strong>${isFa() ? `IP یافت‌شده:` : `Extracted IPv4:`}</strong> <code>${escapeHtml(ips.join(`, `))}</code>`
+        : `<span>${isFa() ? `آدرس IP در متن یافت نشد.` : `No IPv4 match found in log string.`}</span>`;
+    }
+
+    function updateKillChainSandbox(val) {
+      const out = document.getElementById(`kc-out`);
+      if (!out) return;
+      const map = {
+        install: isFa()
+          ? `مرحله Kill Chain: Installation (استقرار جزء ماندگار روی میزبان). اشتراک‌های WMI را ممیزی کنید.`
+          : `Kill Chain Stage: Installation — persistent component deployed on host. Audit WMI consumers & startup services.`,
+        t1078: isFa()
+          ? `MITRE ATT&CK: T1078.001 (Default Accounts) / T1078.003 (Local Accounts). اقدام: فعال‌سازی MFA مقاوم در برابر فیشینگ و حذف حساب‌های پیش‌فرض.`
+          : `MITRE ATT&CK: T1078.001 (Default Accounts) / T1078.003 (Local Accounts). Defense: enforce phishing-resistant MFA and rotate local credentials.`,
+        lsass: isFa()
+          ? `اولویت بحرانی Volatility 3: نفوذ به LSASS و دسترسی غیرمجاز به حافظه اعتبارنامه‌ها. پس از مهار، رمز krbtgt را دو بار بازنشانی کنید.`
+          : `Highest-Priority Volatility 3 Finding: LSASS compromise / credential access. Contain host and reset krbtgt twice if Golden Ticket risk exists.`,
+        pivot: isFa()
+          ? `الگوی شبکه: Pivoting از میزبان آلوده به وب‌سرور ایزوله داخلی. قوانین فایروال داخلی و netsh portproxy را بررسی کنید.`
+          : `Network Pattern: Pivoting through compromised host to internal web server. Audit internal firewall segmentation & netsh portproxy.`
+      };
+      out.textContent = map[val] || ``;
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const ov = document.getElementById(`view-overview`);
+      const cv = document.getElementById(`view-course`);
+      const bOv = document.getElementById(`btn-mode-overview`);
+      const bCv = document.getElementById(`btn-mode-course`);
+
+      if (ov) ov.classList.toggle(`hidden`, mode !== `overview`);
+      if (cv) cv.classList.toggle(`hidden`, mode !== `course`);
+      if (bOv) bOv.classList.toggle(`is-active`, mode === `overview`);
+      if (bCv) bCv.classList.toggle(`is-active`, mode === `course`);
+
+      renderKpis();
+      if (mode === `overview`) {
+        renderOverview();
+      } else {
+        renderCourseWorkspace();
+      }
+      saveAppState();
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang;
+      applyLanguageChrome();
+      renderKpis();
+      if (appState.viewMode === `overview`) {
+        renderOverview();
+      } else {
+        renderCourseWorkspace();
+      }
+      saveAppState();
+    }
+
+    function openCourse(courseId, sectionFilter) {
+      appState.activeCourseId = courseId;
+      if (sectionFilter) appState.sectionFilter = sectionFilter;
+      setViewMode(`course`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function setSectionFilter(sf) {
+      appState.sectionFilter = sf;
+      renderCourseWorkspace();
+      saveAppState();
+    }
+
+    function toggleConcept(conceptId, checked) {
+      appState.masteredConcepts[conceptId] = checked;
+      renderKpis();
+      renderCourseWorkspace();
+      saveAppState();
+    }
+
+    function answerQuiz(questionId, optionIdx) {
+      appState.quizAnswers[questionId] = optionIdx;
+      renderKpis();
+      renderCourseWorkspace();
+      saveAppState();
+    }
+
+    function resetCourseQuiz() {
+      const course = getCourseById(appState.activeCourseId);
+      course.quiz.forEach(q => {
+        delete appState.quizAnswers[q.id];
+      });
+      renderKpis();
+      renderCourseWorkspace();
+      saveAppState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderSearchResults();
+    }
+
+    function handleCourseFilter(val) {
+      appState.courseFilter = val;
+      renderSearchResults();
+    }
+
+    function clearSearchFilters() {
+      appState.searchQuery = ``;
+      appState.courseFilter = `all`;
+      const sInp = document.getElementById(`search-input`);
+      const cSel = document.getElementById(`course-filter`);
+      if (sInp) sInp.value = ``;
+      if (cSel) cSel.value = `all`;
+      renderSearchResults();
+    }
+
+    function toggleDeployModal(open) {
+      const m = document.getElementById(`deploy-modal`);
+      if (m) m.classList.toggle(`is-open`, open);
+      const status = document.getElementById(`deploy-status-msg`);
+      if (status) status.textContent = ``;
+    }
+
+    const DEPLOY_SNIPPETS = [
+      `python3 -m http.server 8080`,
+      `docker run -d -p 8080:80 -v $(pwd)/index.html:/usr/share/nginx/html/index.html:ro nginx:alpine`
+    ];
+
+    function copyDeploySnippet(idx, btnEl) {
+      copyText(DEPLOY_SNIPPETS[idx] || ``, btnEl);
+    }
+
+    function copyText(text, btnEl) {
+      const markCopied = () => {
+        if (btnEl) {
+          btnEl.textContent = t(`copied`);
+          setTimeout(() => { btnEl.textContent = t(`copy`); }, 1400);
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+      } else {
+        fallbackCopy(text, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      } catch (e) {}
+    }
+
+    function exportProgressReport() {
+      const m = computeMetrics();
+      const lines = [
+        `Cybersecurity & Systems Exam Mastery Hub — Progress Report`,
+        `Date: ${new Date().toISOString()}`,
+        `Concepts Mastered: ${m.doneConcepts} / ${m.totalConcepts}`,
+        `Quiz Accuracy: ${m.accuracy}% (${m.correctQuizzes}/${m.answeredQuizzes} answered, ${m.totalQuizzes} total)`,
+        ``,
+        `Course Breakdown:`
+      ];
+      COURSES.forEach(c => {
+        const p = getCourseProgress(c);
+        lines.push(`- ${c.titleEn}: ${p.pct}% (${p.conceptsDone}/${c.concepts.length} concepts, ${p.quizCorrect}/${c.quiz.length} quiz correct)`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cybersecurity-study-progress.txt`
+        });
+      }
+      const status = document.getElementById(`deploy-status-msg`);
+      if (status) status.textContent = isFa() ? `فایل گزارش پیشرفت دانلود شد.` : `Exported cybersecurity-study-progress.txt.`;
+    }
+
+    function handleResetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = t(`resetConfirmBtn`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = t(`resetBtn`);
+      appState.masteredConcepts = {};
+      appState.quizAnswers = {};
+      renderKpis();
+      if (appState.viewMode === `overview`) renderOverview();
+      else renderCourseWorkspace();
+      saveAppState();
+      const status = document.getElementById(`deploy-status-msg`);
+      if (status) status.textContent = isFa() ? `کل پیشرفت مطالعه بازنشانی شد.` : `All study progress cleared.`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              masteredConcepts: saved.masteredConcepts || {},
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        }
+      } catch (err) {
+        console.error(`State restore error:`, err);
+      }
+
+      applyLanguageChrome();
+      setViewMode(appState.viewMode || `overview`);
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
